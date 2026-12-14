@@ -26,8 +26,9 @@ enum ProductType: string
     public function allowedTrackingModes(): array
     {
         return match ($this) {
-            self::FinishedGood => [InventoryTrackingMode::FinishedStock],
-            self::MadeToOrder => [InventoryTrackingMode::None],
+            // D-196: a doughnut box is a finished good; a combo with a drink is made to order.
+            self::FinishedGood => [InventoryTrackingMode::FinishedStock, InventoryTrackingMode::PickedDoughnuts],
+            self::MadeToOrder => [InventoryTrackingMode::None, InventoryTrackingMode::PickedDoughnuts],
             self::Retail => [InventoryTrackingMode::FinishedStock, InventoryTrackingMode::None],
         };
     }

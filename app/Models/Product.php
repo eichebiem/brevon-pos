@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\InventoryTrackingMode;
 use App\Enums\ProductType;
 use Database\Factories\ProductFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,6 +26,7 @@ use LogicException;
  * @property ProductType $product_type
  * @property InventoryTrackingMode $inventory_tracking_mode
  * @property int|null $inventory_item_id
+ * @property int|null $pick_count
  * @property string $base_unit
  * @property string|null $image_path
  * @property bool $is_active
@@ -39,7 +41,7 @@ class Product extends Model
 
     protected $fillable = [
         'category_id', 'sku', 'name', 'description', 'product_type', 'inventory_tracking_mode',
-        'inventory_item_id', 'base_unit', 'image_path', 'is_active', 'is_available_for_pos',
+        'inventory_item_id', 'pick_count', 'base_unit', 'image_path', 'is_active', 'is_available_for_pos',
         'created_by', 'updated_by',
     ];
 
@@ -48,6 +50,7 @@ class Product extends Model
         return [
             'product_type' => ProductType::class,
             'inventory_tracking_mode' => InventoryTrackingMode::class,
+            'pick_count' => 'integer',
             'is_active' => 'boolean',
             'is_available_for_pos' => 'boolean',
         ];
@@ -105,9 +108,52 @@ class Product extends Model
         return $this->image_path ? Storage::disk('public')->url($this->image_path) : null;
     }
 
-    /** Pop-ups only sell finished-stock items dispatched from the main branch (D-063). */
+    /**
+     * Pop-ups sell finished-stock items dispatched from the main branch
+     * (D-063) and doughnut boxes, which hold those doughnuts (D-196). A combo
+     * with a drink is made to order, so it stays at the main branch.
+     */
     public function canBeSoldAtPopUp(): bool
     {
-        return $this->inventory_tracking_mode === InventoryTrackingMode::FinishedStock;
+        return self::sellableAtPopUp($this->inventory_tracking_mode, $this->product_type);
+    }
+
+    public static function sellableAtPopUp(InventoryTrackingMode $mode, ProductType $type): bool
+    {
+        return $mode === InventoryTrackingMode::FinishedStock
+            || ($mode === InventoryTrackingMode::PickedDoughnuts && $type === ProductType::FinishedGood);
+    }
+
+    /**
+     * Query form of canBeSoldAtPopUp().
+     *
+     * @param  Builder<Product>  $query
+     */
+    public function scopePopUpSellable(Builder $query): void
+    {
+        $query->where(fn (Builder $q) => $q
+            ->where('products.inventory_tracking_mode', InventoryTrackingMode::FinishedStock->value)
+            ->orWhere(fn (Builder $q) => $q
+                ->where('products.inventory_tracking_mode', InventoryTrackingMode::PickedDoughnuts->value)
+                ->where('products.product_type', ProductType::FinishedGood->value)));
+    }
+
+    /** D-196: the customer picks this many doughnuts for each one sold (boxes, Better Together). */
+    public function takesPicks(): bool
+    {
+        return $this->inventory_tracking_mode === InventoryTrackingMode::PickedDoughnuts;
+    }
+
+    /**
+     * Doughnuts a customer may pick for a box or combo: finished goods kept
+     * as finished stock, with no sizes (D-196).
+     *
+     * @param  Builder<Product>  $query
+     */
+    public function scopePickable(Builder $query): void
+    {
+        $query->where('products.inventory_tracking_mode', InventoryTrackingMode::FinishedStock->value)
+            ->where('products.product_type', ProductType::FinishedGood->value)
+            ->whereDoesntHave('variants', fn (Builder $q) => $q->where('is_active', true));
     }
 }

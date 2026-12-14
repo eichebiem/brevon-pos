@@ -107,6 +107,9 @@ class EscPosReceipt
             if ((float) $item['quantity'] !== 1.0) {
                 $this->line('  @ '.$this->money($item['unit_price']));
             }
+            foreach ($item['picks'] ?? [] as $pick) {
+                $this->wrapped($this->quantity((string) $pick['quantity']).' '.$pick['name'], indent: 2);
+            }
             if (! empty($item['notes'])) {
                 $this->wrapped('"'.$item['notes'].'"', indent: 2);
             }

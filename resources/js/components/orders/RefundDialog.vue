@@ -204,9 +204,9 @@ function submit(): void {
                             "
                         >
                             <div
-                                class="flex flex-wrap items-center justify-between gap-2"
+                                class="flex items-center justify-between gap-2"
                             >
-                                <span>
+                                <span class="min-w-0 flex-1">
                                     <strong>{{ line.name }}</strong>
                                     <template v-if="line.variant">
                                         ({{ line.variant }})</template
@@ -221,10 +221,23 @@ function submit(): void {
                                             formatMoney(line.remaining_amount)
                                         }}</span
                                     >
+                                    <span
+                                        v-if="line.picks.length > 0"
+                                        class="block text-xs"
+                                        data-test="refund-line-picks"
+                                        >{{
+                                            line.picks
+                                                .map(
+                                                    (p) =>
+                                                        `${Number(p.quantity)} ${p.name}`,
+                                                )
+                                                .join(', ')
+                                        }}</span
+                                    >
                                 </span>
                                 <span
                                     v-if="Number(line.remaining_quantity) > 0"
-                                    class="flex items-center gap-1"
+                                    class="flex shrink-0 items-center gap-1"
                                 >
                                     <Button
                                         type="button"

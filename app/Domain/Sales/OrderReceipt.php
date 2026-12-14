@@ -7,6 +7,7 @@ use App\Enums\RefundKind;
 use App\Models\Branch;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\OrderItemPick;
 use App\Models\Payment;
 use App\Models\Refund;
 
@@ -28,7 +29,7 @@ class OrderReceipt
      */
     public function for(Order $order): array
     {
-        $order->loadMissing(['branch', 'terminal', 'creator', 'items', 'payments.method', 'discount.beneficiary', 'discount.approver:id,name', 'refunds']);
+        $order->loadMissing(['branch', 'terminal', 'creator', 'items.picks', 'payments.method', 'discount.beneficiary', 'discount.approver:id,name', 'refunds']);
         $discount = $order->discount;
         /** @var Branch $location */
         $location = $order->branch;
@@ -68,6 +69,11 @@ class OrderReceipt
                 'line_total' => $item->line_total,
                 'discount_amount' => $item->discount_amount,
                 'notes' => $item->notes,
+                // D-196: the doughnuts picked for a box or combo.
+                'picks' => $item->picks->map(fn (OrderItemPick $p) => [
+                    'name' => $p->product_name_snapshot,
+                    'quantity' => $p->quantity,
+                ])->all(),
             ])->all(),
             // D-148: beneficiary details are always masked on the receipt.
             'discount' => $discount === null ? null : [

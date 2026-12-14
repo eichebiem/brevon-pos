@@ -17,6 +17,8 @@ final readonly class PricedLine
         public Money $unitPrice,
         public Money $lineTotal,
         public ?string $notes,
+        /** @var list<PricedPick> D-196: the doughnuts picked for a box or combo */
+        public array $picks = [],
     ) {}
 
     /** The finished-stock item this line draws from: the variant's own item, else the product's (D-025). */

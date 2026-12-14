@@ -18,6 +18,10 @@ export type PosProduct = {
     prices_vary: boolean;
     on_hand: string | null;
     variants: PosVariant[];
+    /** D-196: a box or combo asks the cashier to pick this many doughnuts. */
+    pick_count: number | null;
+    /** D-196: a doughnut that can go into a box or combo. */
+    pickable: boolean;
 };
 
 export type PosCatalog = {
@@ -44,7 +48,11 @@ export type CartLine = {
     variant_id: number | null;
     quantity: number;
     notes: string;
+    /** D-196: doughnuts picked for a box or combo (one box per line). */
+    picks?: CartPick[];
 };
+
+export type CartPick = { product_id: number; quantity: number };
 
 export type QuoteLine = {
     product_id: number;
@@ -55,6 +63,7 @@ export type QuoteLine = {
     unit_price: string;
     line_total: string;
     discount_amount: string;
+    picks: { product_id: number; name: string; quantity: string }[];
 };
 
 export type Quote = {
@@ -155,6 +164,7 @@ export type Receipt = {
         line_total: string;
         discount_amount: string;
         notes: string | null;
+        picks: { name: string; quantity: string }[];
     }[];
     discount: {
         name: string;
@@ -212,5 +222,6 @@ export type RefundForm = {
         remaining_quantity: string;
         remaining_amount: string;
         can_return_to_stock: boolean;
+        picks: { name: string; quantity: string }[];
     }[];
 };

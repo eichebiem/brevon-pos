@@ -68,7 +68,7 @@ class MenuSeeder extends Seeder
 
     /**
      * @param  array{type: ProductType, mode: InventoryTrackingMode, unit: string, variants: list<string>}  $section
-     * @param  array{sku: string, name: string, prices: list<string|null>}  $item
+     * @param  array{sku: string, name: string, prices: list<string|null>, picks?: int}  $item
      */
     private function product(User $actor, Branch $main, Category $category, array $section, array $item): bool
     {
@@ -92,6 +92,7 @@ class MenuSeeder extends Seeder
             'name' => $item['name'],
             'product_type' => $section['type']->value,
             'inventory_tracking_mode' => $section['mode']->value,
+            'pick_count' => $item['picks'] ?? null,
             'base_unit' => $section['unit'],
             'is_available_for_pos' => true,
             'variants' => array_map(fn (array $v, int $i) => ['name' => $v['name'], 'sku' => $v['sku'], 'is_default' => $i === 0, 'is_active' => true], $variants, array_keys($variants)),
@@ -137,7 +138,7 @@ class MenuSeeder extends Seeder
      * The menu boards, section by section. `prices` follow `variants`
      * (null = size not sold); sections without variants have one price.
      *
-     * @return list<array{parent: string|null, category: string, type: ProductType, mode: InventoryTrackingMode, unit: string, variants: list<string>, items: list<array{sku: string, name: string, prices: list<string|null>}>}>
+     * @return list<array{parent: string|null, category: string, type: ProductType, mode: InventoryTrackingMode, unit: string, variants: list<string>, items: list<array{sku: string, name: string, prices: list<string|null>, picks?: int}>}>
      */
     public static function menu(): array
     {
@@ -164,11 +165,12 @@ class MenuSeeder extends Seeder
                 ['sku' => 'DN-COOKIES-N-CREAM', 'name' => 'Cookies N Cream', 'prices' => [self::PREMIUM]],
                 ['sku' => 'DN-TIRAMISU', 'name' => 'Tiramisu', 'prices' => [self::PREMIUM]],
             ]],
-            // Assorted boxes and the combo hold doughnuts of the customer's
-            // choice; the box itself has no stock of its own (D-101, open item).
-            ['parent' => null, 'category' => 'Assorted boxes', 'type' => ProductType::MadeToOrder, 'mode' => InventoryTrackingMode::None, 'unit' => 'box', 'variants' => [], 'items' => [
-                ['sku' => 'BX-HALF-DOZEN', 'name' => 'Assorted Half Dozen', 'prices' => ['279.00']],
-                ['sku' => 'BX-DOZEN', 'name' => 'Assorted Dozen', 'prices' => ['549.00']],
+            // Assorted boxes hold doughnuts the customer picks, any flavour at
+            // the box price; the picked doughnuts leave stock (D-196). Boxes
+            // are finished goods, so pop-ups can sell them.
+            ['parent' => null, 'category' => 'Assorted boxes', 'type' => ProductType::FinishedGood, 'mode' => InventoryTrackingMode::PickedDoughnuts, 'unit' => 'box', 'variants' => [], 'items' => [
+                ['sku' => 'BX-HALF-DOZEN', 'name' => 'Assorted Half Dozen', 'prices' => ['279.00'], 'picks' => 6],
+                ['sku' => 'BX-DOZEN', 'name' => 'Assorted Dozen', 'prices' => ['549.00'], 'picks' => 12],
             ]],
             [...$drink, 'parent' => null, 'category' => 'Coffee', 'variants' => ['Iced 16oz', 'Hot 12oz'], 'items' => [
                 ['sku' => 'CF-BREVON-CLASSIC-LATTE', 'name' => 'Brevon Classic Latte', 'prices' => ['110.00', '120.00']],
@@ -195,8 +197,10 @@ class MenuSeeder extends Seeder
                 ['sku' => 'LM-CUCUMBER', 'name' => 'Cucumber Lemonade', 'prices' => ['70.00', '80.00']],
                 ['sku' => 'LM-BLUE', 'name' => 'Blue Lemonade', 'prices' => ['70.00', '80.00']],
             ]],
-            ['parent' => null, 'category' => 'Combos', 'type' => ProductType::MadeToOrder, 'mode' => InventoryTrackingMode::None, 'unit' => 'set', 'variants' => [], 'items' => [
-                ['sku' => 'CB-BETTER-TOGETHER', 'name' => 'Better Together (Lemonade 16oz + Doughnut)', 'prices' => ['99.00']],
+            // Classic Lemonade 16oz plus any doughnut the customer picks (D-196).
+            // Made to order (it has a drink), so it stays at the main branch.
+            ['parent' => null, 'category' => 'Combos', 'type' => ProductType::MadeToOrder, 'mode' => InventoryTrackingMode::PickedDoughnuts, 'unit' => 'set', 'variants' => [], 'items' => [
+                ['sku' => 'CB-BETTER-TOGETHER', 'name' => 'Better Together (Classic Lemonade 16oz + Doughnut)', 'prices' => ['99.00'], 'picks' => 1],
             ]],
         ];
     }

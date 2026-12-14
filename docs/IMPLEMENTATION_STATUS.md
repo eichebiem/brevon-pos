@@ -794,3 +794,17 @@ not written to. Not committed.
 - Tests: `tests/Unit/Domain/Printing/ReceiptLogoTest.php`, plus logo cases in `EscPosReceiptEndpointTest` and
   `StoreSettingsTest`.
 - `composer check` passes, **337 tests**. Not committed; needs a test print on the real printer.
+
+### Client answers: doughnut picks, pop-up boxes, SC/PWD 20%, refund limit (2026-12-14, D-196, D-197)
+
+- **Boxes and Better Together** (D-196): new stock mode "Customer picks doughnuts" with a pick count (product
+  form). The POS opens a doughnut picker (`components/pos/PicksDialog.vue`); checkout checks the picks, saves them in
+  `order_item_picks` and takes the doughnuts from stock; receipts list them; a refund returns them when ticked.
+  Any doughnut, same box price. Better Together is Classic Lemonade 16oz + 1 doughnut.
+- **Pop-ups** sell doughnut boxes too; Better Together stays at the main branch.
+- **SC/PWD 20%**, VAT ignored (seeded); **refunds of ₱100.00 and up** need a manager (default ₱99.99) (D-197).
+- Schema folded into the create migrations (D-182): `products.pick_count`, tracking mode `picked_doughnuts`,
+  table `order_item_picks`. The user's `brevon_pos` needs `php artisan migrate:fresh --seed`.
+- Still open with the client: GCash reference format, SC/PWD privacy notice, sales report definitions, negative stock
+  and other stock changes.
+- Tests: `tests/Feature/Sales/DoughnutPicksTest.php`.

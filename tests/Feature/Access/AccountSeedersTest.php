@@ -48,7 +48,10 @@ class AccountSeedersTest extends TestCase
         $this->assertSame([['POS-2', 'SM Rosales POS']], Terminal::query()->where('branch_id', $smRosales->id)->get()->map(fn (Terminal $t) => [$t->terminal_code, $t->name])->all());
         $doughnuts = Product::query()->where('inventory_tracking_mode', 'finished_stock')->pluck('id')->sort()->values()->all();
         $this->assertCount(14, $doughnuts);
-        $this->assertSame($doughnuts, DB::table('product_branch')->where('branch_id', $smRosales->id)->where('is_available', true)->orderBy('product_id')->pluck('product_id')->all());
+        // D-196: and the two doughnut boxes, not Better Together.
+        $boxes = Product::query()->whereIn('sku', ['BX-HALF-DOZEN', 'BX-DOZEN'])->pluck('id')->all();
+        $this->assertCount(2, $boxes);
+        $this->assertSame(collect([...$doughnuts, ...$boxes])->sort()->values()->all(), DB::table('product_branch')->where('branch_id', $smRosales->id)->where('is_available', true)->orderBy('product_id')->pluck('product_id')->all());
         $this->assertDatabaseHas('audit_logs', ['event' => 'location.created', 'auditable_id' => $smRosales->id]);
         $this->assertDatabaseHas('audit_logs', ['event' => 'terminal.created', 'branch_id' => $smRosales->id]);
 

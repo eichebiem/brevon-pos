@@ -28,6 +28,7 @@ use App\Models\Order;
 use App\Models\OrderDiscount;
 use App\Models\OrderDiscountBeneficiary;
 use App\Models\OrderItem;
+use App\Models\OrderItemPick;
 use App\Models\OrderStatusHistory;
 use App\Models\Payment;
 use App\Models\PaymentMethod;
@@ -289,6 +290,17 @@ class CheckoutService
                 'line_total' => $line->lineTotal->toDecimal(),
                 'notes' => $line->notes,
             ])->save();
+
+            foreach ($line->picks as $pick) {
+                $row = new OrderItemPick;
+                $row->forceFill([
+                    'order_item_id' => $item->id,
+                    'product_id' => $pick->product->id,
+                    'inventory_item_id' => $pick->product->inventory_item_id,
+                    'product_name_snapshot' => $pick->product->name,
+                    'quantity' => $pick->quantity->toString(),
+                ])->save();
+            }
         }
     }
 
@@ -368,15 +380,19 @@ class CheckoutService
     }
 
     /**
-     * BR-009, D-046: finished-stock lines reduce their stock item now.
-     * Untracked lines (drinks, boxes, combos) have no stock effect; recipes
-     * were removed as a future feature (D-189).
+     * BR-009, D-046: finished-stock lines reduce their stock item now, and
+     * so do the doughnuts picked for a box or combo (D-196). Drinks have no
+     * stock effect; recipes were removed as a future feature (D-189).
      */
     private function deductStock(User $cashier, Branch $location, Order $order, PricedCart $cart): void
     {
         /** @var array<int, Quantity> $perItem */
         $perItem = [];
         foreach ($cart->lines as $line) {
+            foreach ($line->picks as $pick) {
+                $itemId = (int) $pick->product->inventory_item_id;
+                $perItem[$itemId] = ($perItem[$itemId] ?? Quantity::zero())->add($pick->quantity); // one box or combo a line
+            }
             if ($line->product->inventory_tracking_mode !== InventoryTrackingMode::FinishedStock) {
                 continue;
             }

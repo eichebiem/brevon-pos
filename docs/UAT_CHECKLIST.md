@@ -39,8 +39,10 @@ Tester(s): ____________________ Date: ____________ Device(s): __________________
 | B9  | Orders: find today's sales and reprint one receipt                                    | The same receipt prints again; the reprint is in the audit log                          |         |       |
 | B10 | Apply a preset discount under the approval limit                                      | Discount shows on the order and receipt                                                 |         |       |
 | B11 | Apply a discount over the limit                                                       | Asks a manager to type their username and password                                      |         |       |
-| B12 | SC/PWD discount: enter name, ID number, address; tick the beneficiary's items         | 12% off those items; details masked on the receipt                                      |         |       |
+| B12 | SC/PWD discount: enter name, ID number, address; tick the beneficiary's items         | 20% off those items; details masked on the receipt                                      |         |       |
 | B13 | Leave the tablet idle past the sign-in timeout, then tap                              | Asked to sign in again; nothing lost from completed sales                               |         |       |
+| B14 | Sell an Assorted Half Dozen: pick 6 doughnuts (mix regular and premium)               | ₱279.00; receipt lists the 6; those doughnuts leave stock                               |         |       |
+| B15 | Sell Better Together; at a pop-up, look for boxes and the combo                       | One doughnut picked, Classic Lemonade; pop-up has boxes, no combo                       |         |       |
 
 ## C. Refunds (Cashier + Manager)
 

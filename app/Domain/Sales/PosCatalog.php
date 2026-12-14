@@ -5,6 +5,7 @@ namespace App\Domain\Sales;
 use App\Domain\Catalog\CatalogQuery;
 use App\Domain\Catalog\PriceResolver;
 use App\Enums\InventoryTrackingMode;
+use App\Enums\ProductType;
 use App\Models\Branch;
 use App\Models\BranchInventory;
 use App\Models\Category;
@@ -82,6 +83,9 @@ class PosCatalog
             'prices_vary' => $variants->pluck('price')->unique()->count() > 1,
             'on_hand' => $tracked && $variants->isEmpty() ? ($stock[$product->inventory_item_id] ?? '0.000') : null,
             'variants' => $variants->all(),
+            // D-196: a box or combo asks for this many doughnuts; `pickable` doughnuts can fill it.
+            'pick_count' => $product->takesPicks() ? $product->pick_count : null,
+            'pickable' => $tracked && $variants->isEmpty() && $product->product_type === ProductType::FinishedGood,
         ];
     }
 

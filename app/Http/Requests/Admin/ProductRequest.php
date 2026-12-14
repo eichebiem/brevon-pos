@@ -45,6 +45,8 @@ class ProductRequest extends FormRequest
             'inventory_tracking_mode' => ['required', Rule::enum(InventoryTrackingMode::class)],
             'base_unit' => ['nullable', 'string', 'max:30'],
             'reorder_level' => ['nullable', 'string', 'max:20'],
+            // D-196: how many doughnuts the customer picks for a box or combo.
+            'pick_count' => ['nullable', 'required_if:inventory_tracking_mode,'.InventoryTrackingMode::PickedDoughnuts->value, 'integer', 'min:1', 'max:50'],
             'is_available_for_pos' => ['sometimes', 'boolean'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'remove_image' => ['sometimes', 'boolean'],

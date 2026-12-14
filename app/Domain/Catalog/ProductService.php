@@ -88,6 +88,9 @@ class ProductService
         try {
             $product = DB::transaction(function () use ($actor, $product, $data, $stored, $removeImage, $oldImage) {
                 $before = $this->snapshot($product);
+                if ($product->inventory_item_id !== null && $data['inventory_tracking_mode'] !== InventoryTrackingMode::FinishedStock->value) {
+                    throw ValidationException::withMessages(['inventory_tracking_mode' => __('This product has its own stock, so its stock tracking cannot change. Create a new product instead.')]);
+                }
 
                 $product->fill([...$this->attributes($data), 'updated_by' => $actor->id]);
                 $product->image_path = $stored ?? ($removeImage ? null : $oldImage);
@@ -171,10 +174,10 @@ class ProductService
 
         /** @var list<int> $locationIds */
         $locationIds = $data['location_ids'] ?? [];
-        if ($mode !== InventoryTrackingMode::FinishedStock) {
+        if (! Product::sellableAtPopUp($mode, $type)) {
             $popUps = Branch::query()->whereIn('id', $locationIds)->where('location_type', LocationType::PopUp)->pluck('code');
             if ($popUps->isNotEmpty()) {
-                throw ValidationException::withMessages(['location_ids' => __('Pop-up stands only sell finished-stock items delivered from the main branch. Remove: :codes.', [
+                throw ValidationException::withMessages(['location_ids' => __('Pop-up stands only sell doughnuts delivered from the main branch and doughnut boxes. Remove: :codes.', [
                     'codes' => $popUps->implode(', '),
                 ])]);
             }
@@ -182,6 +185,10 @@ class ProductService
 
         /** @var list<array<string, mixed>> $variants */
         $variants = $data['variants'] ?? [];
+        // D-196: a box or combo has one price and no sizes; its doughnuts are picked at the counter.
+        if ($mode === InventoryTrackingMode::PickedDoughnuts && array_filter($variants, fn ($v) => ! empty($v['is_active'])) !== []) {
+            throw ValidationException::withMessages(['variants' => __('A box or combo where the customer picks doughnuts cannot have sizes.')]);
+        }
         $defaults = array_filter($variants, fn ($v) => ! empty($v['is_default']));
         if (count($defaults) > 1) {
             throw ValidationException::withMessages(['variants' => __('Only one variant can be the default.')]);
@@ -206,6 +213,8 @@ class ProductService
             'description' => $data['description'] ?? null,
             'product_type' => $data['product_type'],
             'inventory_tracking_mode' => $data['inventory_tracking_mode'],
+            // D-196: only boxes and combos have a pick count.
+            'pick_count' => $data['inventory_tracking_mode'] === InventoryTrackingMode::PickedDoughnuts->value ? (int) $data['pick_count'] : null,
             'base_unit' => $data['base_unit'] ?? 'piece',
             'is_available_for_pos' => (bool) ($data['is_available_for_pos'] ?? true),
         ];
@@ -331,6 +340,7 @@ class ProductService
             'product_type' => $product->product_type->value,
             'inventory_tracking_mode' => $product->inventory_tracking_mode->value,
             'reorder_level' => $product->inventoryItem?->reorder_level,
+            'pick_count' => $product->pick_count,
             'variants' => $product->variants->map(fn (ProductVariant $v) => $v->name.($v->is_default ? ' (default)' : '').($v->is_active ? '' : ' (inactive)'))->all(),
             'locations' => $product->locations->filter(fn (Branch $b) => (bool) $b->getRelationValue('pivot')?->getAttribute('is_available'))->pluck('code')->values()->all(),
         ];

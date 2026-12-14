@@ -10,6 +10,7 @@ use App\Enums\InventoryTrackingMode;
 use App\Models\InventoryMovement;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\OrderItemPick;
 use App\Models\RefundItem;
 
 /**
@@ -26,7 +27,7 @@ class Refundables
     public function for(Order $order): array
     {
         /** @var list<OrderItem> $items */
-        $items = $order->items()->with(['product', 'variant'])->get()->all();
+        $items = $order->items()->with(['product', 'variant', 'picks'])->get()->all();
         if ($items === []) {
             return [];
         }
@@ -63,6 +64,10 @@ class Refundables
                 $shares[$i],
                 Money::sum($rows->map(fn (RefundItem $r) => Money::fromDecimal($r->amount))),
                 $stockItem !== null && in_array($stockItem, $taken, true) ? $stockItem : null,
+                array_values($item->picks
+                    ->filter(fn (OrderItemPick $p) => $p->inventory_item_id !== null && in_array($p->inventory_item_id, $taken, true))
+                    ->map(fn (OrderItemPick $p) => ['item_id' => (int) $p->inventory_item_id, 'quantity' => Quantity::fromString($p->quantity)])
+                    ->all()),
             );
         }
 

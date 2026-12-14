@@ -61,6 +61,16 @@ class OrderItem extends Model
     }
 
     /**
+     * D-196: doughnuts picked for a box or combo.
+     *
+     * @return HasMany<OrderItemPick, $this>
+     */
+    public function picks(): HasMany
+    {
+        return $this->hasMany(OrderItemPick::class)->orderBy('id');
+    }
+
+    /**
      * @return HasMany<RefundItem, $this>
      */
     public function refundItems(): HasMany

@@ -193,7 +193,9 @@ function submit(): void {
                         class="text-xs text-muted-foreground"
                     >
                         A refund larger than this needs a manager to approve it
-                        at the counter. 0.00 means every refund is approved.
+                        at the counter. 99.99 (the default) means refunds of
+                        ₱100.00 and up need a manager; 0.00 means every refund
+                        does.
                     </p>
                     <InputError :message="form.errors.refund_approval_over" />
                 </div>

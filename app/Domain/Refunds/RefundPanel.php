@@ -9,6 +9,7 @@ use App\Enums\PaymentMethodType;
 use App\Enums\PaymentStatus;
 use App\Models\CashierShift;
 use App\Models\Order;
+use App\Models\OrderItemPick;
 use App\Models\Payment;
 use App\Models\Refund;
 use App\Models\RefundItem;
@@ -90,6 +91,8 @@ class RefundPanel
                 'remaining_quantity' => $l->remainingQuantity()->toString(),
                 'remaining_amount' => $l->remainingAmount()->toDecimal(),
                 'can_return_to_stock' => $l->canReturnToStock(),
+                // D-196: what is in a box or combo, so the cashier can tell boxes apart.
+                'picks' => $l->item->picks->map(fn (OrderItemPick $p) => ['name' => $p->product_name_snapshot, 'quantity' => $p->quantity])->values()->all(),
             ], $lines),
         ];
     }

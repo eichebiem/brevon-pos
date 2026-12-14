@@ -37,6 +37,7 @@ final readonly class CheckoutData
             'discount' => $this->discount?->fingerprint(),
             'lines' => array_map(fn (CartLine $l) => [
                 $l->productId, $l->variantId, $l->quantity->toString(), $l->notes,
+                array_map(fn (CartPick $p) => [$p->productId, $p->quantity], $l->picks),
             ], $this->lines),
             'payment' => [
                 $this->payment->methodCode,

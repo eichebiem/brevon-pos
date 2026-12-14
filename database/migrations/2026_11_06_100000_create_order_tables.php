@@ -70,6 +70,19 @@ return new class extends Migration
             $table->index('product_id');
         });
 
+        // D-196: the doughnuts a customer picked for a box or combo line; they left stock with the sale.
+        Schema::create('order_item_picks', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('order_item_id')->constrained()->restrictOnDelete();
+            $table->foreignId('product_id')->nullable()->constrained()->restrictOnDelete();
+            $table->foreignId('inventory_item_id')->nullable()->constrained()->restrictOnDelete();
+            $table->string('product_name_snapshot', 150);
+            $table->decimal('quantity', 14, 3);
+            $table->timestamps();
+
+            $table->index('order_item_id');
+        });
+
         Schema::create('order_status_histories', function (Blueprint $table) {
             $table->id();
             $table->foreignId('order_id')->constrained()->restrictOnDelete();
@@ -109,6 +122,7 @@ return new class extends Migration
             DB::statement("ALTER TABLE orders ADD CONSTRAINT orders_status_check CHECK (status IN ('pending','confirmed','preparing','ready','completed','cancelled','refunded'))");
             DB::statement("ALTER TABLE orders ADD CONSTRAINT orders_payment_status_check CHECK (payment_status IN ('unpaid','pending_verification','paid','partially_refunded','refunded'))");
             DB::statement('ALTER TABLE orders ADD CONSTRAINT orders_money_check CHECK (subtotal >= 0 AND discount_total >= 0 AND service_charge >= 0 AND grand_total >= 0 AND amount_paid >= 0 AND amount_due >= 0)');
+            DB::statement('ALTER TABLE order_item_picks ADD CONSTRAINT order_item_picks_quantity_check CHECK (quantity > 0)');
             DB::statement('ALTER TABLE order_items ADD CONSTRAINT order_items_amounts_check CHECK (quantity > 0 AND unit_price >= 0 AND discount_amount >= 0 AND line_total >= 0)');
             DB::statement("ALTER TABLE payments ADD CONSTRAINT payments_status_check CHECK (status IN ('pending','verified','failed','refunded','partially_refunded'))");
             DB::statement('ALTER TABLE payments ADD CONSTRAINT payments_amounts_check CHECK (amount > 0 AND change_amount >= 0 AND (amount_tendered IS NULL OR amount_tendered >= amount))');
@@ -119,6 +133,7 @@ return new class extends Migration
     {
         Schema::dropIfExists('payments');
         Schema::dropIfExists('order_status_histories');
+        Schema::dropIfExists('order_item_picks');
         Schema::dropIfExists('order_items');
         Schema::dropIfExists('orders');
     }

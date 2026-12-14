@@ -39,7 +39,8 @@ None of these is a defect. Each can be added later through a change request.
 - **One payment per order.** No split payment, e.g. part cash, part GCash (D-040).
 - **Paid in full at order time**, including Advance Orders. No deposits or balance on pickup (D-043). An Advance
   Order has no pickup date or time field; write it in the order note.
-- **Pop-ups sell doughnuts only.** Drinks cannot be offered at a pop-up (D-063).
+- **Pop-ups sell doughnuts and doughnut boxes only.** Drinks and combos with a drink (Better Together) cannot be
+  offered at a pop-up (D-063, D-196).
 - **One discount per order** (D-146).
 - **One SC/PWD beneficiary per order.** A group of seniors pays in separate orders (D-148).
 - **Refunds, not edits.** A finished sale is never changed. Mistakes are fixed with a refund (D-150, D-169).
@@ -52,8 +53,9 @@ None of these is a defect. Each can be added later through a change request.
 
 - **Stock cannot go below zero**, and there is no override (D-047, D-139).
 - **Weighted average cost** is the only costing method (D-048, TBC OI-014).
-- **Only finished-stock products are counted** (doughnuts and retail items). Drinks, boxes and combos take nothing
-  from stock (D-189).
+- **Only finished-stock products are counted** (doughnuts and retail items). Boxes and Better Together take the
+  doughnuts the cashier picks (D-196); drinks take nothing from stock (D-189).
+- **A box or combo is refunded whole**, with all its doughnuts; its contents can't be changed after the sale (D-196).
 - **Reorder levels are set on the product form** by the Owner (D-189).
 - **Average cost is not shown** anywhere; it is still kept for a later feature (D-191, FE-04).
 - **Waste is valued at the selling price** on the day it was written off, not at cost. Items without a selling price
@@ -75,17 +77,13 @@ None of these is a defect. Each can be added later through a change request.
 
 These work today with the default shown and can be changed on screen, except where noted.
 
-| Item                                                | Default today                                                                                                               | Who confirms | Ref                  |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------ | -------------------- |
-| SC/PWD discount rate                                | 12% of the beneficiary's items, VAT disregarded, switched **on**. The law (RA 9994 / RA 10754) sets 20% plus VAT exemption. | Accountant   | D-068, D-175, OI-007 |
-| SC/PWD privacy notice and how long details are kept | Not written yet                                                                                                             | Owner        | OI-019               |
-| Costing method                                      | Weighted average (code change to switch)                                                                                    | Accountant   | D-048, OI-014        |
-| Sales report definitions                            | Net = gross − discounts − refunds, counted on the sale date                                                                 | Accountant   | D-156                |
-| Receipt wording                                     | "Order Receipt — not an official receipt/invoice"                                                                           | Accountant   | D-037, OI-008        |
-| Discount needing a manager                          | Over ₱100.00                                                                                                                | Owner        | D-146                |
-| Refund needing a manager                            | Over ₱0.00 (every refund)                                                                                                   | Owner        | D-152, OI-011        |
-| GCash reference format                              | 6–40 letters and digits, used once only                                                                                     | Owner        | D-109, OI-005        |
-| Receipt printer                                     | Browser print, 80 mm; XP-58IID (58 mm) ESC/POS receipt ready on the server, Android app not built yet                       | -            | D-052, D-194, OI-009 |
+| Item                                                | Default today                                                                                         | Who confirms | Ref                  |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------ | -------------------- |
+| SC/PWD privacy notice and how long details are kept | Not written yet                                                                                       | Owner        | OI-019               |
+| Costing method                                      | Weighted average (code change to switch)                                                              | Accountant   | D-048, OI-014        |
+| Sales report definitions                            | Net = gross − discounts − refunds, counted on the sale date                                           | Accountant   | D-156                |
+| GCash reference format                              | 6–40 letters and digits, used once only                                                               | Owner        | D-109, OI-005        |
+| Receipt printer                                     | Browser print, 80 mm; XP-58IID (58 mm) ESC/POS receipt ready on the server, Android app not built yet | -            | D-052, D-194, OI-009 |
 
 ## 7. Operations
 

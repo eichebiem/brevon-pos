@@ -86,6 +86,9 @@ class RefundService
                 if ($wanted['quantity']->compare($line->remainingQuantity()) > 0) {
                     throw ValidationException::withMessages(["lines.{$itemId}" => __('Only :left of :item can still be refunded.', ['left' => self::trim($line->remainingQuantity()->toString()), 'item' => $name])]);
                 }
+                if ($line->refundsWhole() && $wanted['quantity']->compare($line->remainingQuantity()) !== 0) {
+                    throw ValidationException::withMessages(["lines.{$itemId}" => __(':item is refunded whole, with all its doughnuts.', ['item' => $name])]);
+                }
                 if ($wanted['return_to_stock'] && ! $line->canReturnToStock()) {
                     throw ValidationException::withMessages(["lines.{$itemId}" => __(':item cannot go back into stock.', ['item' => $name])]);
                 }
@@ -237,7 +240,15 @@ class RefundService
     {
         $perItem = [];
         foreach ($chosen as $c) {
-            if (! $c['return_to_stock'] || $c['line']->stockItemId === null) {
+            if (! $c['return_to_stock']) {
+                continue;
+            }
+            // D-196: a box or combo is refunded whole, so all its picked doughnuts go back.
+            foreach ($c['line']->picks as $pick) {
+                $id = $pick['item_id'];
+                $perItem[$id] = isset($perItem[$id]) ? $perItem[$id]->add($pick['quantity']) : $pick['quantity'];
+            }
+            if ($c['line']->stockItemId === null) {
                 continue;
             }
             $id = $c['line']->stockItemId;

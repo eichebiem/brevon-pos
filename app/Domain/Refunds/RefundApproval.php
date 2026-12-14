@@ -14,8 +14,8 @@ use Illuminate\Validation\ValidationException;
  * Who may give money back (FR-042, FR-044; D-152). Someone with
  * `refunds.request` starts the refund. It goes through on their own when
  * they hold `refunds.approve`, or when the amount is no more than Store
- * settings › Refunds without approval up to (₱0.00 by default, so every
- * refund is approved). Otherwise a manager working at the location types
+ * settings › Refunds without approval up to (₱99.99 by default, so refunds
+ * of ₱100.00 and up need a manager, D-197). Otherwise a manager working at the location types
  * their username and password at the counter; five wrong tries a minute
  * lock that counter out of refund approvals for a minute.
  */

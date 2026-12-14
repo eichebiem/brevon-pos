@@ -40,6 +40,11 @@ final readonly class PricedCart
                 'unit_price' => $line->unitPrice->toDecimal(),
                 'line_total' => $line->lineTotal->toDecimal(),
                 'discount_amount' => ($this->lineDiscounts[$i] ?? Money::zero())->toDecimal(),
+                'picks' => array_map(fn (PricedPick $p) => [
+                    'product_id' => $p->product->id,
+                    'name' => $p->product->name,
+                    'quantity' => $p->quantity->toString(),
+                ], $line->picks),
             ], $this->lines, array_keys($this->lines)),
             'subtotal' => $this->subtotal->toDecimal(),
             'discount_total' => $this->discountTotal->toDecimal(),

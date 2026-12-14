@@ -39,6 +39,7 @@ const props = defineProps<{
         image_url: string | null;
         stock_item: { sku: string; name: string; unit: string | null } | null;
         reorder_level: string | null;
+        pick_count: number | null;
         variants: Variant[];
         location_ids: number[];
     } | null;
@@ -68,6 +69,7 @@ const form = useForm<{
     inventory_tracking_mode: string;
     base_unit: string;
     reorder_level: string;
+    pick_count: string;
     is_available_for_pos: boolean;
     base_price: string;
     image: File | null;
@@ -84,6 +86,9 @@ const form = useForm<{
         props.product?.inventory_tracking_mode ?? 'finished_stock',
     base_unit: props.product?.base_unit ?? 'piece',
     reorder_level: props.product?.reorder_level ?? '0',
+    pick_count: props.product?.pick_count
+        ? String(props.product.pick_count)
+        : '',
     is_available_for_pos: props.product?.is_available_for_pos ?? true,
     base_price: '',
     image: null,
@@ -115,9 +120,18 @@ watch(
 const finishedStock = computed(
     () => form.inventory_tracking_mode === 'finished_stock',
 );
+// D-196: boxes and combos where the customer picks doughnuts.
+const picksDoughnuts = computed(
+    () => form.inventory_tracking_mode === 'picked_doughnuts',
+);
+// Pop-ups sell finished stock and doughnut boxes, not combos with a drink (D-063, D-196).
+const popUpAllowed = computed(
+    () =>
+        finishedStock.value ||
+        (picksDoughnuts.value && form.product_type === 'finished_good'),
+);
 
-// Pop-ups only sell finished-stock items (D-063): drop them otherwise.
-watch(finishedStock, (allowed) => {
+watch(popUpAllowed, (allowed) => {
     if (!allowed) {
         const popUps = props.locations
             .filter((l) => l.type === 'pop_up')
@@ -347,6 +361,24 @@ const error = (key: string): string | undefined =>
                 </select>
                 <InputError :message="form.errors.inventory_tracking_mode" />
             </div>
+            <div v-if="picksDoughnuts" class="grid gap-2">
+                <Label for="pick_count">Doughnuts the customer picks</Label>
+                <Input
+                    id="pick_count"
+                    v-model="form.pick_count"
+                    type="number"
+                    min="1"
+                    max="50"
+                    inputmode="numeric"
+                    aria-describedby="pick_count-hint"
+                    data-test="product-pick-count"
+                />
+                <p id="pick_count-hint" class="text-sm text-muted-foreground">
+                    The cashier picks this many doughnuts for each one sold,
+                    e.g. 6 for a half dozen. They leave stock at the sale.
+                </p>
+                <InputError :message="form.errors.pick_count" />
+            </div>
             <div v-if="finishedStock" class="grid gap-2">
                 <Label for="reorder_level">Reorder level</Label>
                 <Input
@@ -465,8 +497,8 @@ const error = (key: string): string | undefined =>
         >
             <h2 id="where-heading" class="font-semibold">Where it is sold</h2>
             <p class="text-xs text-muted-foreground">
-                Pop-up stands only sell finished-stock items delivered from the
-                main branch.
+                Pop-up stands sell doughnuts delivered from the main branch and
+                doughnut boxes; combos with a drink stay at the main branch.
             </p>
             <InputError :message="form.errors.location_ids" />
             <div class="flex flex-wrap gap-3">
@@ -479,7 +511,7 @@ const error = (key: string): string | undefined =>
                         type="checkbox"
                         class="size-4 accent-brevon-navy"
                         :checked="form.location_ids.includes(l.id)"
-                        :disabled="l.type === 'pop_up' && !finishedStock"
+                        :disabled="l.type === 'pop_up' && !popUpAllowed"
                         @change="toggle(form.location_ids, l.id)"
                     />
                     <span

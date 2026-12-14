@@ -5,6 +5,7 @@ namespace App\Http\Requests\Pos;
 use App\Domain\Discounts\BeneficiaryInput;
 use App\Domain\Discounts\DiscountRequest;
 use App\Domain\Sales\CartLine;
+use App\Domain\Sales\CartPick;
 use App\Domain\Sales\CheckoutData;
 use App\Domain\Sales\PaymentInput;
 use App\Domain\Shared\Money;
@@ -39,6 +40,10 @@ class CheckoutRequest extends FormRequest
             'items.*.variant_id' => ['nullable', 'integer'],
             'items.*.quantity' => ['required', 'decimal:0,3', 'min:0.001', 'max:999'],
             'items.*.notes' => ['nullable', 'string', 'max:255'],
+            // D-196: the doughnuts picked for a box or combo.
+            'items.*.picks' => ['nullable', 'array', 'max:50'],
+            'items.*.picks.*.product_id' => ['required', 'integer'],
+            'items.*.picks.*.quantity' => ['required', 'integer', 'min:1', 'max:50'],
             'order_type' => [$quoteOnly ? 'nullable' : 'required', Rule::enum(OrderType::class)],
             'notes' => ['nullable', 'string', 'max:500'],
             'idempotency_key' => [$quoteOnly ? 'nullable' : 'required', 'string', 'min:8', 'max:100', 'regex:/^[A-Za-z0-9_-]+$/'],
@@ -68,7 +73,7 @@ class CheckoutRequest extends FormRequest
      */
     public function lines(): array
     {
-        /** @var list<array{product_id: int|string, variant_id?: int|string|null, quantity: int|string|float, notes?: string|null}> $items */
+        /** @var list<array{product_id: int|string, variant_id?: int|string|null, quantity: int|string|float, notes?: string|null, picks?: list<array{product_id: int|string, quantity: int|string}>|null}> $items */
         $items = array_values((array) $this->validated('items'));
 
         return array_map(fn (array $item) => new CartLine(
@@ -76,6 +81,7 @@ class CheckoutRequest extends FormRequest
             variantId: isset($item['variant_id']) ? (int) $item['variant_id'] : null,
             quantity: Quantity::fromString((string) $item['quantity']),
             notes: self::clean($item['notes'] ?? null),
+            picks: array_map(fn (array $p) => new CartPick((int) $p['product_id'], (int) $p['quantity']), $item['picks'] ?? []),
         ), $items);
     }
 

@@ -27,7 +27,8 @@ class StoreSettings
         'discount.approval_over' => '100.00',
         // D-152 (TBC): a refund up to this amount goes through without a
         // manager. 0 = every refund needs one.
-        'refund.approval_over' => '0.00',
+        // D-197: refunds of ₱100.00 and up need a manager (client 2026-12-14).
+        'refund.approval_over' => '99.99',
     ];
 
     private const CACHE_KEY = 'brevon.store-settings';

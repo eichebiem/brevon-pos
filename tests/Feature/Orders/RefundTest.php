@@ -56,6 +56,8 @@ class RefundTest extends TestCase
         $this->setUpCheckout();
         $this->manager = $this->staff(PermissionCatalog::MANAGER, null, ['username' => 'mgr', 'password' => 'secret-pass']);
         $this->cashier = $this->cashierOnShift();
+        // These tests check manager approval, so every refund needs it (default is ₱100.00 and up, D-197).
+        app(StoreSettings::class)->update($this->owner, ['name' => 'Brevon', 'receipt_footer' => null, 'refund_approval_over' => '0.00']);
         $this->choco = $this->doughnut('44.00', '10');
         $this->glazed = $this->doughnut('35.00', '10', name: 'Glazed');
     }

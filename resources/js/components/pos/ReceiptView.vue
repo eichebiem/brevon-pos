@@ -98,6 +98,15 @@ const paymentStatus: Record<string, string> = {
                             @ {{ formatMoney(item.unit_price) }}
                         </td>
                     </tr>
+                    <tr
+                        v-for="(p, j) in item.picks ?? []"
+                        :key="`pick-${i}-${j}`"
+                        data-test="receipt-pick"
+                    >
+                        <td class="pl-3" colspan="2">
+                            {{ formatQuantity(p.quantity) }} {{ p.name }}
+                        </td>
+                    </tr>
                     <tr v-if="item.notes">
                         <td class="pl-3 italic" colspan="2">
                             “{{ item.notes }}”

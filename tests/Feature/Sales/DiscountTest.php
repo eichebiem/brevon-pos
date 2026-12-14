@@ -215,7 +215,7 @@ class DiscountTest extends TestCase
         $this->assertSame($till->id, OrderDiscount::query()->sole()->approved_by);
     }
 
-    public function test_senior_citizen_discount_is_twelve_percent_of_the_beneficiarys_items_and_records_them(): void
+    public function test_senior_citizen_discount_is_twenty_percent_of_the_beneficiarys_items_and_records_them(): void
     {
         $scpwd = $this->seniorPwd();
         $choco = $this->doughnut('44.00', '10');
@@ -227,11 +227,11 @@ class DiscountTest extends TestCase
         $this->sell($items, ['id' => $scpwd->id, 'beneficiary' => [...$this->person(), 'name' => 'Juan']])->assertSessionHasErrors('discount.beneficiary.name');
         $this->sell($items, ['id' => $scpwd->id, 'lines' => [5], 'beneficiary' => $this->person()])->assertSessionHasErrors('discount.lines');
 
-        // Only the latte (₱120) is the senior's: 12% = 14.40; VAT is disregarded (D-068).
+        // Only the latte (₱120) is the senior's: 20% = 24.00; VAT is disregarded (D-068, D-197).
         $this->sell($items, ['id' => $scpwd->id, 'lines' => [1], 'beneficiary' => $this->person()])->assertSessionHasNoErrors();
         $order = Order::query()->sole();
-        $this->assertSame(['208.00', '14.40', '193.60'], [$order->subtotal, $order->discount_total, $order->grand_total]);
-        $this->assertSame(['0.00', '14.40'], OrderItem::query()->orderBy('id')->pluck('discount_amount')->all());
+        $this->assertSame(['208.00', '24.00', '184.00'], [$order->subtotal, $order->discount_total, $order->grand_total]);
+        $this->assertSame(['0.00', '24.00'], OrderItem::query()->orderBy('id')->pluck('discount_amount')->all());
 
         $person = OrderDiscountBeneficiary::query()->sole();
         $this->assertSame(['senior_citizen', 'Juan Dela Cruz', 'SC-123456', '12 Rizal St, Imus, Cavite'], [$person->beneficiary_type->value, $person->full_name, $person->card_number, $person->address]);
@@ -358,7 +358,7 @@ class DiscountTest extends TestCase
         $this->seed(DiscountSeeder::class);
         $this->seed(DiscountSeeder::class);
         $scpwd = Discount::query()->where('kind', DiscountKind::SeniorPwd)->sole();
-        $this->assertSame(['12.00', true], [$scpwd->value, $scpwd->is_active], 'seeded once, switched on (D-175)');
+        $this->assertSame(['20.00', true], [$scpwd->value, $scpwd->is_active], 'seeded once, at 20%, switched on (D-175, D-197)');
 
         // Re-seeding keeps the owner's choice.
         $scpwd->forceFill(['is_active' => false])->save();

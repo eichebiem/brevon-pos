@@ -96,7 +96,7 @@ function submit(): void {
             <p>
                 Records the beneficiary's full name, ID card number and address
                 on the order (shown masked except to owners). The owner set the
-                rate at 12% with VAT disregarded.
+                rate at 20% with VAT disregarded.
             </p>
         </section>
 

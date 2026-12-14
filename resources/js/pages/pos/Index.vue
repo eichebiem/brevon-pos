@@ -18,6 +18,7 @@ import ApproveDiscountDialog from '@/components/pos/ApproveDiscountDialog.vue';
 import DiscountDialog from '@/components/pos/DiscountDialog.vue';
 import ItemDialog from '@/components/pos/ItemDialog.vue';
 import PaymentDialog from '@/components/pos/PaymentDialog.vue';
+import PicksDialog from '@/components/pos/PicksDialog.vue';
 import ProductTile from '@/components/pos/ProductTile.vue';
 import SaleCompleteDialog from '@/components/pos/SaleCompleteDialog.vue';
 import { Button } from '@/components/ui/button';
@@ -30,6 +31,7 @@ import { checkout, quote as quoteRoute } from '@/routes/pos';
 import { shift as shiftPage } from '@/routes/staff';
 import type {
     CartLine,
+    CartPick,
     ChosenDiscount,
     LastOrder,
     PosDiscount,
@@ -150,7 +152,51 @@ const inCart = computed(() => {
 const pickerOpen = ref(false);
 const picking = ref<PosProduct | null>(null);
 
+// D-196: boxes and combos open the doughnut picker; each one is its own line.
+const picksOpen = ref(false);
+const boxing = ref<PosProduct | null>(null);
+const doughnuts = computed(() => products.value.filter((p) => p.pickable));
+const usedDoughnuts = computed(() => {
+    const used = new Map<number, number>();
+    for (const l of cart.value) {
+        if (byId.value.get(l.product_id)?.pickable) {
+            used.set(l.product_id, (used.get(l.product_id) ?? 0) + l.quantity);
+        }
+        for (const p of l.picks ?? []) {
+            used.set(p.product_id, (used.get(p.product_id) ?? 0) + p.quantity);
+        }
+    }
+
+    return used;
+});
+
+function addBox(productId: number, picks: CartPick[]): void {
+    cart.value.push({
+        key: `${productId}:box:${uuid()}`,
+        product_id: productId,
+        variant_id: null,
+        quantity: 1,
+        notes: '',
+        picks,
+    });
+}
+
+function pickNames(line: CartLine): string {
+    return (line.picks ?? [])
+        .map(
+            (p) =>
+                `${p.quantity} ${byId.value.get(p.product_id)?.name ?? 'doughnut no longer sold here'}`,
+        )
+        .join(', ');
+}
+
 function pick(product: PosProduct): void {
+    if (product.pick_count) {
+        boxing.value = product;
+        picksOpen.value = true;
+
+        return;
+    }
     if (product.variants.length > 0) {
         picking.value = product;
         pickerOpen.value = true;
@@ -189,6 +235,9 @@ function addLine(
 }
 
 function changeQuantity(line: CartLine, by: number): void {
+    if (line.picks?.length) {
+        return; // one box or combo a line (D-196)
+    }
     line.quantity = Math.max(1, Math.min(999, line.quantity + by));
 }
 
@@ -273,6 +322,7 @@ function itemsPayload() {
         variant_id: l.variant_id,
         quantity: l.quantity,
         notes: l.notes || null,
+        picks: l.picks?.length ? l.picks : null,
     }));
 }
 
@@ -508,6 +558,7 @@ function onKey(event: KeyboardEvent): void {
     if (
         payOpen.value ||
         pickerOpen.value ||
+        picksOpen.value ||
         completeOpen.value ||
         discountOpen.value ||
         approveOpen.value
@@ -736,6 +787,13 @@ watch(
                                     {{ lineLabel(line).detail }}
                                 </p>
                                 <p
+                                    v-if="line.picks?.length"
+                                    class="text-xs text-muted-foreground"
+                                    data-test="pos-cart-picks"
+                                >
+                                    {{ pickNames(line) }}
+                                </p>
+                                <p
                                     v-if="line.notes"
                                     class="text-xs text-muted-foreground italic"
                                 >
@@ -759,7 +817,9 @@ watch(
                                 size="icon"
                                 class="size-10"
                                 :aria-label="`One less ${lineLabel(line).name}`"
-                                :disabled="line.quantity <= 1"
+                                :disabled="
+                                    line.quantity <= 1 || !!line.picks?.length
+                                "
                                 @click="changeQuantity(line, -1)"
                                 ><Minus
                             /></Button>
@@ -773,7 +833,9 @@ watch(
                                 size="icon"
                                 class="size-10"
                                 :aria-label="`One more ${lineLabel(line).name}`"
-                                :disabled="line.quantity >= 999"
+                                :disabled="
+                                    line.quantity >= 999 || !!line.picks?.length
+                                "
                                 @click="changeQuantity(line, 1)"
                                 ><Plus
                             /></Button>
@@ -954,6 +1016,13 @@ watch(
         </aside>
     </div>
 
+    <PicksDialog
+        v-model:open="picksOpen"
+        :product="boxing"
+        :doughnuts="doughnuts"
+        :used="usedDoughnuts"
+        @add="(picks) => boxing && addBox(boxing.id, picks)"
+    />
     <ItemDialog
         v-model:open="pickerOpen"
         :product="picking"

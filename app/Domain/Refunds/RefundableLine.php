@@ -20,6 +20,8 @@ final readonly class RefundableLine
         public Money $share,
         public Money $refundedAmount,
         public ?int $stockItemId,
+        /** @var list<array{item_id: int, quantity: Quantity}> D-196: doughnuts picked for a box or combo that the sale took from stock */
+        public array $picks = [],
     ) {}
 
     public function remainingQuantity(): Quantity
@@ -32,10 +34,19 @@ final readonly class RefundableLine
         return $this->share->subtract($this->refundedAmount);
     }
 
-    /** Ready-made goods can go back on the shelf; made drinks cannot (UC-005 step 52). */
+    /**
+     * Ready-made goods can go back on the shelf, and so can a box's picked
+     * doughnuts (D-196); made drinks cannot (UC-005 step 52).
+     */
     public function canReturnToStock(): bool
     {
-        return $this->stockItemId !== null;
+        return $this->stockItemId !== null || $this->picks !== [];
+    }
+
+    /** D-196: a box or combo is refunded whole, so its doughnuts go back exactly. */
+    public function refundsWhole(): bool
+    {
+        return $this->item->picks->isNotEmpty();
     }
 
     /**
