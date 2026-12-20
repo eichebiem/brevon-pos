@@ -86,6 +86,13 @@ const figureColumns: { key: keyof SalesFigures; label: string }[] = [
     { key: 'net', label: 'Net' },
     { key: 'orders', label: 'Orders' },
 ];
+// Bar heights for the by-period chart (decorative; the table has the figures).
+const maxPeriodNet = computed(() =>
+    Math.max(1, ...props.periods.map((p) => Number(p.net))),
+);
+const barHeight = (net: string): string =>
+    `${Math.max(2, (Number(net) / maxPeriodNet.value) * 92)}%`;
+
 const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
     key === 'orders' || key === 'quantity'
         ? String(row[key])
@@ -96,10 +103,12 @@ const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
     <Head title="Sales report" />
 
     <div class="flex flex-1 flex-col gap-6 p-4 md:p-6">
-        <header class="flex flex-wrap items-end justify-between gap-3">
+        <header
+            class="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4"
+        >
             <div>
                 <h1
-                    class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                    class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
                     Sales report
                 </h1>
@@ -128,42 +137,68 @@ const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
                 class="grid gap-3 sm:grid-cols-3 lg:grid-cols-6"
                 data-test="sales-summary"
             >
-                <div class="rounded-xl border border-border bg-card p-4">
+                <div
+                    class="rounded-xl border border-border bg-card p-4 shadow-(--shadow-card)"
+                >
                     <dt class="text-sm text-muted-foreground">Gross sales</dt>
-                    <dd class="text-xl font-semibold tabular-nums">
+                    <dd
+                        class="mt-1 text-xl font-semibold text-brevon-navy tabular-nums dark:text-brevon-cream"
+                    >
                         {{ formatMoney(summary.gross) }}
                     </dd>
                 </div>
-                <div class="rounded-xl border border-border bg-card p-4">
+                <div
+                    class="rounded-xl border border-border bg-card p-4 shadow-(--shadow-card)"
+                >
                     <dt class="text-sm text-muted-foreground">Discounts</dt>
-                    <dd class="text-xl font-semibold tabular-nums">
+                    <dd
+                        class="mt-1 text-xl font-semibold text-brevon-navy tabular-nums dark:text-brevon-cream"
+                    >
                         {{ minus(summary.discounts) }}
                     </dd>
                 </div>
-                <div class="rounded-xl border border-border bg-card p-4">
+                <div
+                    class="rounded-xl border border-border bg-card p-4 shadow-(--shadow-card)"
+                >
                     <dt class="text-sm text-muted-foreground">Refunds</dt>
-                    <dd class="text-xl font-semibold tabular-nums">
+                    <dd
+                        class="mt-1 text-xl font-semibold text-brevon-navy tabular-nums dark:text-brevon-cream"
+                    >
                         {{ minus(summary.refunds) }}
                     </dd>
                 </div>
-                <div class="rounded-xl border border-border bg-card p-4">
-                    <dt class="text-sm text-muted-foreground">Net sales</dt>
+                <div
+                    class="relative overflow-hidden rounded-xl bg-brevon-navy p-4 text-white shadow-(--shadow-raised) dark:bg-brevon-navy-light"
+                >
+                    <span
+                        class="absolute inset-x-0 top-0 h-1 bg-brevon-gold"
+                        aria-hidden="true"
+                    />
+                    <dt class="text-sm text-brevon-cream/80">Net sales</dt>
                     <dd
-                        class="text-xl font-semibold tabular-nums"
+                        class="font-display text-2xl text-brevon-gold-light tabular-nums"
                         data-test="summary-net"
                     >
                         {{ formatMoney(summary.net) }}
                     </dd>
                 </div>
-                <div class="rounded-xl border border-border bg-card p-4">
+                <div
+                    class="rounded-xl border border-border bg-card p-4 shadow-(--shadow-card)"
+                >
                     <dt class="text-sm text-muted-foreground">Orders</dt>
-                    <dd class="text-xl font-semibold tabular-nums">
+                    <dd
+                        class="mt-1 text-xl font-semibold text-brevon-navy tabular-nums dark:text-brevon-cream"
+                    >
                         {{ summary.orders }}
                     </dd>
                 </div>
-                <div class="rounded-xl border border-border bg-card p-4">
+                <div
+                    class="rounded-xl border border-border bg-card p-4 shadow-(--shadow-card)"
+                >
                     <dt class="text-sm text-muted-foreground">Average order</dt>
-                    <dd class="text-xl font-semibold tabular-nums">
+                    <dd
+                        class="mt-1 text-xl font-semibold text-brevon-navy tabular-nums dark:text-brevon-cream"
+                    >
                         {{ formatMoney(summary.average) }}
                     </dd>
                 </div>
@@ -202,13 +237,18 @@ const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
         </section>
 
         <section
-            class="rounded-xl border border-border bg-card"
+            class="rounded-xl border border-border bg-card shadow-(--shadow-card)"
             aria-labelledby="periods-heading"
         >
             <div
                 class="flex flex-wrap items-center justify-between gap-2 border-b border-border p-4"
             >
-                <h2 id="periods-heading" class="font-semibold">By period</h2>
+                <h2
+                    id="periods-heading"
+                    class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                >
+                    By period
+                </h2>
                 <div class="flex flex-wrap items-center gap-2 print:hidden">
                     <div
                         class="flex overflow-hidden rounded-md border border-border"
@@ -222,11 +262,11 @@ const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
                                 sales({ query: { ...query, group: g.value } })
                                     .url
                             "
-                            class="px-3 py-1.5 text-sm"
+                            class="px-3 py-1.5 text-sm font-medium transition-colors"
                             :class="
                                 filters.group === g.value
                                     ? 'bg-brevon-navy text-white'
-                                    : 'hover:bg-secondary'
+                                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                             "
                             :aria-current="
                                 filters.group === g.value ? 'true' : undefined
@@ -255,12 +295,42 @@ const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
                     >
                 </div>
             </div>
+            <div
+                v-if="periods.length > 1"
+                class="border-b border-border px-4 pt-5 pb-3 print:hidden"
+                aria-hidden="true"
+            >
+                <ol
+                    class="flex h-40 items-end gap-1.5 border-b border-border bg-[linear-gradient(to_top,var(--border)_1px,transparent_1px)] bg-[length:100%_25%]"
+                >
+                    <li
+                        v-for="row in periods"
+                        :key="row.start"
+                        class="group relative flex h-full min-w-0 flex-1 flex-col items-center justify-end"
+                    >
+                        <span
+                            class="pointer-events-none absolute z-10 hidden -translate-y-2 rounded-md bg-brevon-navy-dark px-2 py-1 text-xs whitespace-nowrap text-white shadow-(--shadow-raised) group-hover:block"
+                            :style="{ bottom: barHeight(row.net) }"
+                            >{{ row.period }} · {{ formatMoney(row.net) }}</span
+                        >
+                        <span
+                            class="w-full max-w-10 rounded-t-sm bg-brevon-navy transition-colors group-hover:bg-brevon-gold dark:bg-brevon-gold-light"
+                            :style="{ height: barHeight(row.net) }"
+                        />
+                    </li>
+                </ol>
+                <p class="mt-2 text-xs text-muted-foreground">
+                    Net sales per period · hover a bar for the figure
+                </p>
+            </div>
             <div class="overflow-x-auto">
                 <table
                     class="w-full text-left text-sm"
                     data-test="periods-table"
                 >
-                    <thead class="bg-secondary text-secondary-foreground">
+                    <thead
+                        class="bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
+                    >
                         <tr>
                             <th scope="col" class="px-4 py-2 font-semibold">
                                 Period
@@ -307,13 +377,16 @@ const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
 
         <div class="grid gap-6 xl:grid-cols-2">
             <section
-                class="rounded-xl border border-border bg-card"
+                class="rounded-xl border border-border bg-card shadow-(--shadow-card)"
                 aria-labelledby="products-heading"
             >
                 <div
-                    class="flex items-center justify-between border-b border-border p-4"
+                    class="flex flex-wrap items-center justify-between gap-2 border-b border-border p-4"
                 >
-                    <h2 id="products-heading" class="font-semibold">
+                    <h2
+                        id="products-heading"
+                        class="mr-auto font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                    >
                         By product
                     </h2>
                     <Button
@@ -340,7 +413,7 @@ const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
                 <div class="max-h-[32rem] overflow-auto print:max-h-none">
                     <table class="w-full text-left text-sm">
                         <thead
-                            class="sticky top-0 bg-secondary text-secondary-foreground"
+                            class="sticky top-0 bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
                         >
                             <tr>
                                 <th scope="col" class="px-4 py-2 font-semibold">
@@ -390,13 +463,16 @@ const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
 
             <div class="grid content-start gap-6">
                 <section
-                    class="rounded-xl border border-border bg-card"
+                    class="rounded-xl border border-border bg-card shadow-(--shadow-card)"
                     aria-labelledby="categories-heading"
                 >
                     <div
-                        class="flex items-center justify-between border-b border-border p-4"
+                        class="flex flex-wrap items-center justify-between gap-2 border-b border-border p-4"
                     >
-                        <h2 id="categories-heading" class="font-semibold">
+                        <h2
+                            id="categories-heading"
+                            class="mr-auto font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                        >
                             By category
                         </h2>
                         <Button
@@ -421,7 +497,9 @@ const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
                         >
                     </div>
                     <table class="w-full text-left text-sm">
-                        <thead class="bg-secondary text-secondary-foreground">
+                        <thead
+                            class="bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
+                        >
                             <tr>
                                 <th scope="col" class="px-4 py-2 font-semibold">
                                     Category
@@ -461,13 +539,16 @@ const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
                 </section>
 
                 <section
-                    class="rounded-xl border border-border bg-card"
+                    class="rounded-xl border border-border bg-card shadow-(--shadow-card)"
                     aria-labelledby="cashiers-heading"
                 >
                     <div
-                        class="flex items-center justify-between border-b border-border p-4"
+                        class="flex flex-wrap items-center justify-between gap-2 border-b border-border p-4"
                     >
-                        <h2 id="cashiers-heading" class="font-semibold">
+                        <h2
+                            id="cashiers-heading"
+                            class="mr-auto font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                        >
                             By cashier
                         </h2>
                         <Button
@@ -492,7 +573,9 @@ const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
                         >
                     </div>
                     <table class="w-full text-left text-sm">
-                        <thead class="bg-secondary text-secondary-foreground">
+                        <thead
+                            class="bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
+                        >
                             <tr>
                                 <th scope="col" class="px-4 py-2 font-semibold">
                                     Cashier
@@ -543,13 +626,16 @@ const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
         </div>
 
         <section
-            class="rounded-xl border border-border bg-card"
+            class="rounded-xl border border-border bg-card shadow-(--shadow-card)"
             aria-labelledby="payments-heading"
         >
             <div
-                class="flex items-center justify-between border-b border-border p-4"
+                class="flex flex-wrap items-center justify-between gap-2 border-b border-border p-4"
             >
-                <h2 id="payments-heading" class="font-semibold">
+                <h2
+                    id="payments-heading"
+                    class="mr-auto font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                >
                     Collected by payment method
                 </h2>
                 <Button
@@ -578,7 +664,9 @@ const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
                     class="w-full text-left text-sm"
                     data-test="payments-table"
                 >
-                    <thead class="bg-secondary text-secondary-foreground">
+                    <thead
+                        class="bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
+                    >
                         <tr>
                             <th scope="col" class="px-4 py-2 font-semibold">
                                 Method

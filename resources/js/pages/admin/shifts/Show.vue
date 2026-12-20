@@ -94,10 +94,12 @@ const textareaClass =
     <Head :title="`Shift ${shift.number}`" />
 
     <div class="flex flex-1 flex-col gap-6 p-4 md:p-6">
-        <header class="flex flex-wrap items-start justify-between gap-3">
+        <header
+            class="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4"
+        >
             <div>
                 <h1
-                    class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                    class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
                     Shift {{ shift.number }}
                 </h1>
@@ -130,10 +132,13 @@ const textareaClass =
         <div class="grid items-start gap-6 lg:grid-cols-2">
             <!-- Drawer figures (FR-077, FR-079, BR-008) -->
             <section
-                class="rounded-xl border border-border bg-card p-5"
+                class="rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
                 aria-labelledby="drawer-heading"
             >
-                <h2 id="drawer-heading" class="mb-3 font-semibold">
+                <h2
+                    id="drawer-heading"
+                    class="mb-3 font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                >
                     Cash drawer
                 </h2>
                 <dl class="grid gap-2 text-sm" data-test="drawer-figures">
@@ -253,10 +258,13 @@ const textareaClass =
             <div class="grid gap-6">
                 <!-- Non-cash takings, never in the drawer (FR-081, BR-007) -->
                 <section
-                    class="rounded-xl border border-border bg-card p-5"
+                    class="rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
                     aria-labelledby="noncash-heading"
                 >
-                    <h2 id="noncash-heading" class="mb-3 font-semibold">
+                    <h2
+                        id="noncash-heading"
+                        class="mb-3 font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                    >
                         Not in the drawer
                     </h2>
                     <p
@@ -287,10 +295,15 @@ const textareaClass =
                 </section>
 
                 <section
-                    class="grid gap-2 rounded-xl border border-border bg-card p-5 text-sm"
+                    class="grid gap-2 rounded-xl border border-border bg-card p-5 text-sm shadow-(--shadow-card)"
                     aria-labelledby="times-heading"
                 >
-                    <h2 id="times-heading" class="font-semibold">Shift</h2>
+                    <h2
+                        id="times-heading"
+                        class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                    >
+                        Shift
+                    </h2>
                     <p>Opened {{ formatDateTime(shift.opened_at) }}</p>
                     <p v-if="shift.closed_at">
                         Closed {{ formatDateTime(shift.closed_at) }} by
@@ -315,10 +328,13 @@ const textareaClass =
 
         <!-- Movements (FR-076) -->
         <section
-            class="grid grid-cols-[minmax(0,1fr)] gap-4 rounded-xl border border-border bg-card p-5"
+            class="grid grid-cols-[minmax(0,1fr)] gap-4 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
             aria-labelledby="movements-heading"
         >
-            <h2 id="movements-heading" class="font-semibold">
+            <h2
+                id="movements-heading"
+                class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+            >
                 Cash in and out
             </h2>
             <CashMovementForm
@@ -335,12 +351,17 @@ const textareaClass =
             <!-- A manager closes a forgotten shift -->
             <form
                 v-if="can.close"
-                class="grid gap-4 rounded-xl border border-border bg-card p-5"
+                class="grid gap-4 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
                 novalidate
                 aria-labelledby="close-heading"
                 @submit.prevent="closeShift"
             >
-                <h2 id="close-heading" class="font-semibold">Close shift</h2>
+                <h2
+                    id="close-heading"
+                    class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                >
+                    Close shift
+                </h2>
                 <p class="text-sm text-muted-foreground">
                     For a shift the cashier could not close. Count the drawer
                     and note why you closed it.
@@ -381,12 +402,17 @@ const textareaClass =
             <!-- Sign-off (FR-080, D-128) -->
             <form
                 v-if="can.review"
-                class="grid gap-4 rounded-xl border border-border bg-card p-5"
+                class="grid gap-4 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
                 novalidate
                 aria-labelledby="review-heading"
                 @submit.prevent="submitReview"
             >
-                <h2 id="review-heading" class="font-semibold">Review shift</h2>
+                <h2
+                    id="review-heading"
+                    class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                >
+                    Review shift
+                </h2>
                 <p class="text-sm text-muted-foreground">
                     Sign off the cash count. A shift with a difference needs a
                     note on how it was handled. A review is given once.
@@ -416,12 +442,15 @@ const textareaClass =
             <!-- Corrections (FR-082, D-129) -->
             <form
                 v-if="can.correct"
-                class="grid gap-4 rounded-xl border border-border bg-card p-5"
+                class="grid gap-4 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
                 novalidate
                 aria-labelledby="correction-heading"
                 @submit.prevent="submitCorrection"
             >
-                <h2 id="correction-heading" class="font-semibold">
+                <h2
+                    id="correction-heading"
+                    class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                >
                     Add a correction
                 </h2>
                 <p class="text-sm text-muted-foreground">

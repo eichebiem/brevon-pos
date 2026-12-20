@@ -24,14 +24,24 @@ const paymentStatus: Record<string, string> = {
                 v-if="receipt.store.logo_url"
                 :src="receipt.store.logo_url"
                 alt=""
-                class="mx-auto mb-1 size-14 rounded-full object-cover grayscale"
+                class="mx-auto mb-1.5 size-16 rounded-full object-cover print:grayscale"
             />
-            <p class="text-sm font-bold">{{ receipt.store.name }}</p>
+            <p
+                class="font-display text-lg leading-tight tracking-wide text-[#12203d] print:text-black"
+            >
+                {{ receipt.store.name }}
+            </p>
+            <p
+                class="mx-auto my-1 h-px w-16 bg-[#c9a24a] print:bg-black"
+                aria-hidden="true"
+            />
             <p>{{ receipt.location.name }}</p>
             <p v-if="receipt.location.address">
                 {{ receipt.location.address }}
             </p>
-            <p class="mt-2 border-y border-dashed border-black py-1 font-bold">
+            <p
+                class="mt-2 border-y-2 border-double border-black py-1 font-bold tracking-[0.15em] uppercase"
+            >
                 {{ receipt.title }}
             </p>
             <p
@@ -134,8 +144,14 @@ const paymentStatus: Record<string, string> = {
                     −{{ formatMoney(receipt.order.discount_total) }}
                 </dd>
             </template>
-            <dt class="text-sm font-bold">TOTAL</dt>
-            <dd class="text-right text-sm font-bold">
+            <dt
+                class="mt-1 -mr-2 border-t border-black pt-1 pr-2 text-sm font-bold tracking-widest"
+            >
+                TOTAL
+            </dt>
+            <dd
+                class="mt-1 border-t border-black pt-1 text-right font-display text-lg leading-none"
+            >
                 {{ formatMoney(receipt.order.grand_total) }}
             </dd>
         </dl>
@@ -203,7 +219,12 @@ const paymentStatus: Record<string, string> = {
         <footer
             class="mt-3 border-t border-dashed border-black pt-2 text-center"
         >
-            <p v-if="receipt.store.footer">{{ receipt.store.footer }}</p>
+            <p
+                v-if="receipt.store.footer"
+                class="font-display text-[13px] leading-snug"
+            >
+                {{ receipt.store.footer }}
+            </p>
             <p class="mt-1">This is not an official receipt.</p>
         </footer>
     </article>

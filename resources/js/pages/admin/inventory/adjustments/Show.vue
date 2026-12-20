@@ -70,10 +70,12 @@ const signed = (value: string) =>
     <Head :title="`Adjustment ${adjustment.number}`" />
 
     <div class="flex flex-1 flex-col gap-6 p-4 md:p-6">
-        <header class="flex flex-wrap items-start justify-between gap-3">
+        <header
+            class="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4"
+        >
             <div>
                 <h1
-                    class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                    class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
                     {{ adjustment.kind_label }} {{ adjustment.number }}
                 </h1>
@@ -95,12 +97,16 @@ const signed = (value: string) =>
             >
         </header>
 
-        <div class="overflow-x-auto rounded-xl border border-border bg-card">
+        <div
+            class="overflow-x-auto rounded-xl border border-border bg-card shadow-(--shadow-card)"
+        >
             <table class="w-full text-left text-sm">
                 <caption class="sr-only">
                     Adjustment lines
                 </caption>
-                <thead class="bg-secondary text-secondary-foreground">
+                <thead
+                    class="bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
+                >
                     <tr>
                         <th scope="col" class="px-4 py-3 font-semibold">
                             Item
@@ -179,11 +185,15 @@ const signed = (value: string) =>
 
         <form
             v-if="canDecide"
-            class="grid max-w-xl gap-4 rounded-xl border border-border bg-card p-5"
+            class="grid max-w-xl gap-4 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
             novalidate
             @submit.prevent
         >
-            <h2 class="font-semibold">Approve or reject</h2>
+            <h2
+                class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+            >
+                Approve or reject
+            </h2>
             <p class="text-sm text-muted-foreground">
                 Approving posts each change to stock now. Lines that would take
                 stock below zero are refused; reject and count again.

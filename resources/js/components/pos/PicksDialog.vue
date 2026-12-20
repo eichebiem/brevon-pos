@@ -96,13 +96,29 @@ function add(): void {
                 </DialogDescription>
             </DialogHeader>
 
-            <p
-                class="text-sm font-semibold"
-                aria-live="polite"
-                data-test="pos-picks-count"
-            >
-                {{ picked }} of {{ needed }} picked
-            </p>
+            <div class="grid gap-1.5">
+                <p
+                    class="flex items-baseline justify-between text-sm font-semibold"
+                    aria-live="polite"
+                    data-test="pos-picks-count"
+                >
+                    {{ picked }} of {{ needed }} picked
+                </p>
+                <span
+                    class="h-1.5 overflow-hidden rounded-full bg-muted"
+                    aria-hidden="true"
+                    ><span
+                        :class="[
+                            'block h-full rounded-full transition-[width] duration-200',
+                            picked >= needed
+                                ? 'bg-emerald-600'
+                                : 'bg-brevon-gold',
+                        ]"
+                        :style="{
+                            width: `${needed ? Math.min(100, (picked / needed) * 100) : 0}%`,
+                        }"
+                /></span>
+            </div>
 
             <p
                 v-if="doughnuts.length === 0"
@@ -117,7 +133,7 @@ function add(): void {
                     :class="[
                         'flex min-h-14 items-center gap-2 rounded-lg border px-3 py-2',
                         (counts[d.id] ?? 0) > 0
-                            ? 'border-brevon-navy bg-secondary'
+                            ? 'border-brevon-navy bg-brevon-cream dark:bg-brevon-navy-dark'
                             : 'border-border',
                     ]"
                 >

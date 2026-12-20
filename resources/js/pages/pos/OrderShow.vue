@@ -94,10 +94,12 @@ const canRefund = (): boolean =>
     <Head :title="`Order ${receipt.order.order_number}`" />
 
     <div class="flex flex-1 flex-col gap-4 p-4 md:p-6">
-        <header class="flex flex-wrap items-center justify-between gap-3">
+        <header
+            class="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4"
+        >
             <div class="flex flex-wrap items-center gap-3">
                 <h1
-                    class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                    class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
                     Order {{ receipt.order.order_number }}
                 </h1>
@@ -125,7 +127,7 @@ const canRefund = (): boolean =>
 
         <div class="grid items-start gap-6 lg:grid-cols-[auto_1fr]">
             <div
-                class="mx-auto w-fit rounded-lg border border-border bg-white p-2 shadow-sm"
+                class="mx-auto w-fit rounded-lg border border-t-4 border-border border-t-brevon-gold bg-white p-2 shadow-(--shadow-raised)"
             >
                 <ReceiptView :receipt="receipt" />
             </div>
@@ -133,7 +135,7 @@ const canRefund = (): boolean =>
             <div class="grid gap-4">
                 <section
                     v-if="canRefund()"
-                    class="flex flex-wrap gap-2 rounded-xl border border-border bg-card p-4"
+                    class="flex flex-wrap gap-2 rounded-xl border border-border bg-card p-4 shadow-(--shadow-card)"
                     aria-label="Order actions"
                 >
                     <Button
@@ -148,11 +150,14 @@ const canRefund = (): boolean =>
 
                 <section
                     v-if="workflow.refunds.length"
-                    class="rounded-xl border border-border bg-card p-4 text-sm"
+                    class="rounded-xl border border-border bg-card p-4 text-sm shadow-(--shadow-card)"
                     aria-labelledby="refunds-heading"
                     data-test="order-refunds"
                 >
-                    <h2 id="refunds-heading" class="mb-2 font-semibold">
+                    <h2
+                        id="refunds-heading"
+                        class="mb-3 font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                    >
                         Refunds and voids
                     </h2>
                     <ul class="grid gap-3">
@@ -211,11 +216,14 @@ const canRefund = (): boolean =>
 
                 <section
                     v-if="receipt.discount"
-                    class="rounded-xl border border-border bg-card p-4 text-sm"
+                    class="rounded-xl border border-border bg-card p-4 text-sm shadow-(--shadow-card)"
                     aria-labelledby="discount-heading"
                     data-test="order-discount"
                 >
-                    <h2 id="discount-heading" class="font-semibold">
+                    <h2
+                        id="discount-heading"
+                        class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                    >
                         Discount
                     </h2>
                     <p>
@@ -294,10 +302,13 @@ const canRefund = (): boolean =>
                 </section>
 
                 <section
-                    class="rounded-xl border border-border bg-card p-4"
+                    class="rounded-xl border border-border bg-card p-4 shadow-(--shadow-card)"
                     aria-labelledby="history"
                 >
-                    <h2 id="history" class="mb-3 font-semibold">
+                    <h2
+                        id="history"
+                        class="mb-3 font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                    >
                         Status history
                     </h2>
                     <ol class="grid gap-2 text-sm">

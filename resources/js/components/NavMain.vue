@@ -19,14 +19,18 @@ const { isCurrentUrl } = useCurrentUrl();
 </script>
 
 <template>
-    <SidebarGroup class="px-2 py-0">
-        <SidebarGroupLabel>{{ label }}</SidebarGroupLabel>
-        <SidebarMenu>
+    <SidebarGroup class="px-3 py-1.5">
+        <SidebarGroupLabel
+            class="h-7 px-2 text-[0.66rem] font-semibold tracking-[0.16em] text-brevon-gold-light/80 uppercase"
+            >{{ label }}</SidebarGroupLabel
+        >
+        <SidebarMenu class="gap-0.5">
             <SidebarMenuItem v-for="item in items" :key="item.title">
                 <SidebarMenuButton
                     as-child
                     :is-active="isCurrentUrl(item.href)"
                     :tooltip="item.title"
+                    class="relative h-9 rounded-md px-2.5 text-[0.83rem] text-sidebar-foreground/80 hover:bg-white/[0.05] hover:text-white data-[active=true]:bg-brevon-navy data-[active=true]:font-medium data-[active=true]:text-white data-[active=true]:shadow-[inset_3px_0_0_0_var(--color-brevon-gold)] [&[data-active=true]>svg]:text-brevon-gold-light"
                 >
                     <Link :href="item.href">
                         <component :is="item.icon" />

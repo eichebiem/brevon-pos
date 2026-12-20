@@ -22,11 +22,11 @@
         {{-- Inline style to set the HTML background color based on our theme in app.css --}}
         <style>
             html {
-                background-color: #fbf5ec;
+                background-color: #f7f4ee;
             }
 
             html.dark {
-                background-color: #0e1830;
+                background-color: #0b1428;
             }
         </style>
 

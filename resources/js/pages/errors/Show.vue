@@ -44,7 +44,12 @@ function goBack(): void {
 
 <template>
     <Head :title="message.title" />
-    <AuthSimpleLayout :title="message.title" :description="message.description">
+    <AuthSimpleLayout
+        :title="message.title"
+        :description="message.description"
+        :eyebrow="`Error ${status}`"
+        :notice="false"
+    >
         <div class="flex flex-col gap-3">
             <Button as-child>
                 <Link :href="home()">Go to the start page</Link>
@@ -52,9 +57,6 @@ function goBack(): void {
             <Button variant="outline" type="button" @click="goBack">
                 Go back
             </Button>
-            <p class="text-center text-xs text-muted-foreground">
-                Error {{ status }}
-            </p>
         </div>
     </AuthSimpleLayout>
 </template>

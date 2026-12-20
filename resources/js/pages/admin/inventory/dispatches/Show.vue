@@ -32,7 +32,7 @@ defineOptions({
     <div class="flex flex-1 flex-col gap-6 p-4 md:p-6">
         <header>
             <h1
-                class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
                 Dispatch {{ dispatch.number }}
             </h1>
@@ -46,12 +46,16 @@ defineOptions({
             </p>
         </header>
 
-        <div class="overflow-x-auto rounded-xl border border-border bg-card">
+        <div
+            class="overflow-x-auto rounded-xl border border-border bg-card shadow-(--shadow-card)"
+        >
             <table class="w-full text-left text-sm">
                 <caption class="sr-only">
                     Dispatched items
                 </caption>
-                <thead class="bg-secondary text-secondary-foreground">
+                <thead
+                    class="bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
+                >
                     <tr>
                         <th scope="col" class="px-4 py-3 font-semibold">
                             Item

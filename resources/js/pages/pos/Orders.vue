@@ -58,10 +58,13 @@ const statusTone: Record<
     <Head title="Orders" />
 
     <div class="flex flex-1 flex-col gap-4 p-4 md:p-6">
-        <header class="flex flex-wrap items-center justify-between gap-3">
+        <header
+            class="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4"
+        >
             <div>
+                <p class="eyebrow">Point of sale</p>
                 <h1
-                    class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                    class="mt-1 font-display text-4xl text-brevon-navy dark:text-brevon-cream"
                 >
                     Orders
                 </h1>
@@ -85,7 +88,7 @@ const statusTone: Record<
         >
             <div
                 v-if="hasShift"
-                class="flex rounded-lg border border-border p-1"
+                class="flex rounded-lg border border-border bg-card p-1 shadow-(--shadow-card)"
                 role="group"
                 aria-label="Show"
             >
@@ -98,10 +101,10 @@ const statusTone: Record<
                     type="button"
                     :aria-pressed="scope === option.v"
                     :class="[
-                        'min-h-9 rounded-md px-3 text-sm font-medium',
+                        'min-h-9 cursor-pointer rounded-md px-3 text-sm font-medium transition-colors',
                         scope === option.v
                             ? 'bg-brevon-navy text-brevon-cream'
-                            : 'hover:bg-secondary',
+                            : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                     ]"
                     @click="load(option.v)"
                 >
@@ -126,12 +129,16 @@ const statusTone: Record<
             >
         </form>
 
-        <div class="overflow-x-auto rounded-xl border border-border bg-card">
+        <div
+            class="overflow-x-auto rounded-xl border border-border bg-card shadow-(--shadow-card)"
+        >
             <table class="w-full text-left text-sm">
                 <caption class="sr-only">
                     Orders
                 </caption>
-                <thead class="bg-secondary text-secondary-foreground">
+                <thead
+                    class="bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
+                >
                     <tr>
                         <th scope="col" class="px-4 py-3 font-semibold">
                             Order
@@ -168,7 +175,7 @@ const statusTone: Record<
                     <tr
                         v-for="order in orders"
                         :key="order.id"
-                        class="hover:bg-secondary/50"
+                        class="transition-colors"
                     >
                         <td class="px-4 py-3">
                             <Link

@@ -78,7 +78,7 @@ function submit(): void {
     >
         <header>
             <h1
-                class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
                 {{ discount ? `Edit ${discount.name}` : 'New discount' }}
             </h1>
@@ -101,7 +101,7 @@ function submit(): void {
         </section>
 
         <section
-            class="grid max-w-3xl gap-5 rounded-xl border border-border bg-card p-5 sm:grid-cols-2"
+            class="grid max-w-3xl gap-5 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card) sm:grid-cols-2"
         >
             <div class="grid gap-2">
                 <Label for="name">Name</Label>

@@ -4,15 +4,25 @@ import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import {
     BadgePercent,
     Banknote,
+    Coffee,
+    CupSoda,
+    Donut,
+    Gift,
+    LayoutGrid,
+    Leaf,
+    Package,
+    Sparkles,
     Minus,
     Plus,
     Search,
+    ShoppingBag,
     Smartphone,
     Timer,
     Trash2,
     X,
 } from '@lucide/vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import type { Component } from 'vue';
 import { toast } from 'vue-sonner';
 import ApproveDiscountDialog from '@/components/pos/ApproveDiscountDialog.vue';
 import DiscountDialog from '@/components/pos/DiscountDialog.vue';
@@ -89,6 +99,25 @@ const sections = computed(() => {
 
     return [...groups.entries()].map(([name, items]) => ({ name, items }));
 });
+// Category rail icon by category name (decorative).
+function categoryIcon(name: string): Component {
+    const key = name.toLowerCase();
+    if (key === 'all') return LayoutGrid;
+    if (/matcha/.test(key)) return Leaf;
+    if (/lemon/.test(key)) return CupSoda;
+    if (/coffee/.test(key)) return Coffee;
+    if (/box|assort/.test(key)) return Package;
+    if (/combo/.test(key)) return Gift;
+    if (/premium/.test(key)) return Sparkles;
+    return Donut;
+}
+
+// Category pill counts (display only).
+function countFor(id: number | 'all'): number {
+    return id === 'all'
+        ? products.value.length
+        : products.value.filter((p) => p.tab_id === id).length;
+}
 const byId = computed(
     () => new Map(products.value.map((p) => [p.id, p] as const)),
 );
@@ -615,20 +644,25 @@ watch(
         class="flex flex-1 flex-col items-center justify-center gap-6 p-6"
     >
         <section
-            class="flex w-full max-w-xl flex-col items-center gap-3 rounded-2xl border border-border bg-card p-8 text-center"
+            class="flex w-full max-w-lg animate-fade flex-col items-center gap-3 rounded-xl border border-t-4 border-border border-t-brevon-gold bg-card p-10 text-center shadow-(--shadow-raised)"
             aria-labelledby="no-shift-heading"
         >
+            <span
+                class="mb-2 grid size-14 place-items-center rounded-full bg-brevon-cream text-brevon-navy dark:bg-brevon-navy dark:text-brevon-gold-light"
+                aria-hidden="true"
+                ><Timer class="size-6"
+            /></span>
             <h2
                 id="no-shift-heading"
-                class="font-display text-2xl text-brevon-navy dark:text-brevon-cream"
+                class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
             >
                 Open a shift to start selling
             </h2>
-            <p class="text-sm text-muted-foreground">
+            <p class="max-w-sm text-sm text-muted-foreground">
                 Choose your terminal and count the opening cash. Sales are
                 recorded at the terminal's location.
             </p>
-            <Button v-if="canOpenShift" size="lg" as-child>
+            <Button v-if="canOpenShift" size="lg" class="mt-3" as-child>
                 <Link :href="shiftPage()"
                     ><Timer aria-hidden="true" /> Open shift</Link
                 >
@@ -640,59 +674,86 @@ watch(
     </div>
 
     <div v-else class="flex min-h-0 flex-1 flex-col md:flex-row">
+        <!-- Category rail -->
+        <nav
+            class="shrink-0 border-b border-border bg-card md:w-24 md:border-r md:border-b-0 lg:w-[7.5rem]"
+            aria-label="Product categories"
+        >
+            <div
+                class="flex [scrollbar-width:none] gap-1 overflow-x-auto p-2 md:h-full md:flex-col md:overflow-y-auto"
+                role="tablist"
+                aria-label="Categories"
+            >
+                <button
+                    v-for="item in [
+                        { id: 'all' as const, name: 'All' },
+                        ...catalog.categories,
+                    ]"
+                    :key="item.id"
+                    type="button"
+                    role="tab"
+                    :aria-selected="tab === item.id && search === ''"
+                    :class="[
+                        'relative flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-md px-3 text-left text-xs font-medium transition-colors md:min-h-20 md:flex-col md:justify-center md:gap-1.5 md:px-1.5 md:text-center',
+                        tab === item.id && search === ''
+                            ? 'bg-brevon-navy text-white shadow-(--shadow-card) md:after:absolute md:after:inset-y-3 md:after:right-0 md:after:w-[3px] md:after:rounded-l md:after:bg-brevon-gold dark:bg-brevon-navy-light'
+                            : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                    ]"
+                    @click="
+                        tab = item.id;
+                        search = '';
+                    "
+                >
+                    <component
+                        :is="categoryIcon(item.name)"
+                        :class="[
+                            'size-5 shrink-0',
+                            tab === item.id && search === ''
+                                ? 'text-brevon-gold-light'
+                                : '',
+                        ]"
+                        aria-hidden="true"
+                    />
+                    <span class="leading-tight">{{ item.name }}</span>
+                    <span
+                        class="text-[0.65rem] tabular-nums opacity-70"
+                        aria-hidden="true"
+                        >{{ countFor(item.id) }}</span
+                    >
+                </button>
+            </div>
+        </nav>
+
         <!-- Products -->
         <section
             class="flex min-h-0 min-w-0 flex-1 flex-col"
             aria-label="Products"
         >
-            <div class="flex flex-col gap-3 border-b border-border p-3 md:p-4">
+            <div class="border-b border-border bg-card px-3 py-3 md:px-5">
                 <div class="relative">
                     <Search
-                        class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+                        class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
                         aria-hidden="true"
                     />
+                    <kbd
+                        class="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded border border-border bg-muted px-1.5 text-xs text-muted-foreground sm:block"
+                        aria-hidden="true"
+                        >/</kbd
+                    >
                     <Input
                         ref="searchInput"
                         v-model="search"
                         type="search"
-                        placeholder="Search products ( / )"
+                        placeholder="Search products"
                         aria-label="Search products"
-                        class="h-11 pl-9"
+                        class="h-11 pl-10"
                         data-test="pos-search"
                         @keydown.escape="search = ''"
                     />
                 </div>
-                <div
-                    class="flex gap-2 overflow-x-auto pb-1"
-                    role="tablist"
-                    aria-label="Categories"
-                >
-                    <button
-                        v-for="item in [
-                            { id: 'all' as const, name: 'All' },
-                            ...catalog.categories,
-                        ]"
-                        :key="item.id"
-                        type="button"
-                        role="tab"
-                        :aria-selected="tab === item.id && search === ''"
-                        :class="[
-                            'min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium whitespace-nowrap',
-                            tab === item.id && search === ''
-                                ? 'border-brevon-navy bg-brevon-navy text-brevon-cream'
-                                : 'border-border bg-card hover:border-brevon-gold',
-                        ]"
-                        @click="
-                            tab = item.id;
-                            search = '';
-                        "
-                    >
-                        {{ item.name }}
-                    </button>
-                </div>
             </div>
 
-            <div class="min-h-0 flex-1 overflow-y-auto p-3 md:p-4">
+            <div class="min-h-0 flex-1 overflow-y-auto p-3 md:p-5">
                 <p
                     v-if="visible.length === 0"
                     class="py-16 text-center text-sm text-muted-foreground"
@@ -706,22 +767,29 @@ watch(
                 <div
                     v-for="section in sections"
                     :key="section.name"
-                    class="mb-5"
+                    class="mb-7"
                 >
                     <h3
                         v-if="section.name"
-                        class="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+                        class="mb-3 flex items-baseline gap-3 border-b border-border pb-2"
                     >
-                        {{ section.name }}
+                        <span
+                            class="font-display text-xl text-brevon-navy dark:text-brevon-cream"
+                            >{{ section.name }}</span
+                        >
+                        <span class="text-xs text-muted-foreground"
+                            >{{ section.items.length }} items</span
+                        >
                     </h3>
                     <div
-                        class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5"
+                        class="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3"
                     >
                         <ProductTile
                             v-for="product in section.items"
                             :key="product.id"
                             :product="product"
                             :in-cart="inCart.get(product.id) ?? 0"
+                            :category="tabNames.get(product.tab_id)"
                             @pick="pick"
                         />
                     </div>
@@ -731,45 +799,56 @@ watch(
 
         <!-- Current order -->
         <aside
-            class="flex max-h-[55svh] w-full shrink-0 flex-col border-t border-border bg-card md:max-h-none md:w-[22rem] md:border-t-0 md:border-l lg:w-[26rem]"
+            class="flex max-h-[55svh] w-full shrink-0 flex-col border-t border-border bg-card md:max-h-none md:w-[18rem] md:border-t-0 md:border-l lg:w-[22rem] xl:w-[26rem]"
             aria-label="Current order"
         >
             <div
-                class="flex items-center justify-between gap-2 border-b border-border px-4 py-3"
+                class="flex items-center justify-between gap-2 border-b border-border px-5 py-3.5"
             >
-                <h2 class="font-display text-xl">
-                    Current order
-                    <span
-                        v-if="itemCount"
-                        class="ml-1 text-sm font-normal text-muted-foreground"
-                        >· {{ itemCount }} item{{
-                            itemCount === 1 ? '' : 's'
-                        }}</span
+                <div>
+                    <p class="eyebrow">Order</p>
+                    <h2
+                        class="font-display text-2xl leading-tight text-brevon-navy dark:text-brevon-cream"
                     >
-                </h2>
+                        Current order
+                        <span
+                            v-if="itemCount"
+                            class="ml-1 font-sans text-sm text-muted-foreground max-lg:hidden"
+                            >· {{ itemCount }} item{{
+                                itemCount === 1 ? '' : 's'
+                            }}</span
+                        >
+                    </h2>
+                </div>
                 <Button
                     v-if="cart.length"
                     variant="ghost"
                     size="sm"
-                    class="min-h-11"
+                    class="min-h-11 text-muted-foreground"
                     @click="clearSale"
                     ><X aria-hidden="true" /> Clear</Button
                 >
             </div>
 
             <div class="min-h-0 flex-1 overflow-y-auto">
-                <p
+                <div
                     v-if="cart.length === 0"
-                    class="px-4 py-12 text-center text-sm text-muted-foreground"
+                    class="flex flex-col items-center gap-2 px-6 py-14 text-center"
                 >
-                    Tap a product to add it.
-                </p>
+                    <ShoppingBag
+                        class="size-8 text-muted-foreground/60"
+                        aria-hidden="true"
+                    />
+                    <p class="text-sm text-muted-foreground">
+                        Tap a product to add it.
+                    </p>
+                </div>
                 <ul v-else class="divide-y divide-border" data-test="pos-cart">
                     <li
                         v-for="(line, index) in cart"
                         :key="line.key"
                         :class="[
-                            'px-4 py-3',
+                            'px-5 py-3',
                             lineErrors[index]
                                 ? 'bg-red-50 dark:bg-red-950/30'
                                 : '',
@@ -777,7 +856,7 @@ watch(
                     >
                         <div class="flex items-start gap-2">
                             <div class="min-w-0 flex-1">
-                                <p class="text-sm font-semibold">
+                                <p class="text-sm font-medium">
                                     {{ lineLabel(line).name }}
                                 </p>
                                 <p
@@ -801,7 +880,7 @@ watch(
                                 </p>
                             </div>
                             <span
-                                class="text-sm font-semibold whitespace-nowrap"
+                                class="text-sm font-semibold whitespace-nowrap tabular-nums"
                                 >{{
                                     lineFor(index)
                                         ? formatMoney(
@@ -812,33 +891,39 @@ watch(
                             >
                         </div>
                         <div class="mt-2 flex items-center gap-2">
-                            <Button
-                                variant="outline"
-                                size="icon"
-                                class="size-10"
-                                :aria-label="`One less ${lineLabel(line).name}`"
-                                :disabled="
-                                    line.quantity <= 1 || !!line.picks?.length
-                                "
-                                @click="changeQuantity(line, -1)"
-                                ><Minus
-                            /></Button>
-                            <span
-                                class="w-8 text-center font-semibold tabular-nums"
-                                aria-live="polite"
-                                >{{ line.quantity }}</span
+                            <div
+                                class="inline-flex items-center rounded-md border border-input"
                             >
-                            <Button
-                                variant="outline"
-                                size="icon"
-                                class="size-10"
-                                :aria-label="`One more ${lineLabel(line).name}`"
-                                :disabled="
-                                    line.quantity >= 999 || !!line.picks?.length
-                                "
-                                @click="changeQuantity(line, 1)"
-                                ><Plus
-                            /></Button>
+                                <button
+                                    type="button"
+                                    class="grid size-10 cursor-pointer place-items-center rounded-l-md hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                                    :aria-label="`One less ${lineLabel(line).name}`"
+                                    :disabled="
+                                        line.quantity <= 1 ||
+                                        !!line.picks?.length
+                                    "
+                                    @click="changeQuantity(line, -1)"
+                                >
+                                    <Minus class="size-4" />
+                                </button>
+                                <span
+                                    class="w-9 border-x border-input text-center text-sm leading-10 font-semibold tabular-nums"
+                                    aria-live="polite"
+                                    >{{ line.quantity }}</span
+                                >
+                                <button
+                                    type="button"
+                                    class="grid size-10 cursor-pointer place-items-center rounded-r-md hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                                    :aria-label="`One more ${lineLabel(line).name}`"
+                                    :disabled="
+                                        line.quantity >= 999 ||
+                                        !!line.picks?.length
+                                    "
+                                    @click="changeQuantity(line, 1)"
+                                >
+                                    <Plus class="size-4" />
+                                </button>
+                            </div>
                             <span
                                 v-if="lineFor(index)"
                                 class="text-xs text-muted-foreground"
@@ -850,7 +935,7 @@ watch(
                             <Button
                                 variant="ghost"
                                 size="icon"
-                                class="ml-auto size-10 text-red-700"
+                                class="ml-auto size-10 text-muted-foreground hover:text-red-700"
                                 :aria-label="`Remove ${lineLabel(line).name}`"
                                 @click="removeLine(index)"
                                 ><Trash2
@@ -867,7 +952,9 @@ watch(
                 </ul>
             </div>
 
-            <div class="grid gap-3 border-t border-border p-4">
+            <div
+                class="grid gap-3 border-t border-border bg-muted/50 p-4 md:p-5"
+            >
                 <div class="grid grid-cols-2 gap-2">
                     <div class="grid gap-1">
                         <Label for="order-type" class="text-xs"
@@ -903,7 +990,7 @@ watch(
 
                 <p
                     v-if="banner"
-                    class="rounded-lg bg-red-100 px-3 py-2 text-sm text-red-900"
+                    class="rounded-md bg-red-100 px-3 py-2 text-sm text-red-900"
                     role="alert"
                     data-test="pos-banner"
                 >
@@ -938,7 +1025,7 @@ watch(
                 </div>
                 <p
                     v-if="discount && discountErrors.discount"
-                    class="rounded-lg bg-red-100 px-3 py-2 text-sm text-red-900"
+                    class="rounded-md bg-red-100 px-3 py-2 text-sm text-red-900"
                     role="alert"
                 >
                     {{ discountErrors.discount }}
@@ -973,10 +1060,16 @@ watch(
                     </template>
                 </dl>
 
-                <dl class="flex items-baseline justify-between">
-                    <dt class="text-sm font-medium">Total</dt>
+                <dl
+                    class="flex items-center justify-between rounded-lg bg-brevon-navy px-4 py-3 text-white dark:bg-brevon-navy-dark"
+                >
+                    <dt
+                        class="text-xs font-medium tracking-[0.14em] text-brevon-cream/75 uppercase"
+                    >
+                        Total
+                    </dt>
                     <dd
-                        class="flex items-center gap-2 font-display text-3xl text-brevon-navy dark:text-brevon-gold-light"
+                        class="flex items-center gap-2 font-display text-3xl leading-none text-brevon-gold-light tabular-nums"
                         data-test="pos-total"
                     >
                         <Spinner v-if="quoting" class="size-4" />
@@ -990,9 +1083,9 @@ watch(
                         :key="method.code"
                         size="lg"
                         :variant="
-                            method.type === 'cash' ? 'default' : 'outline'
+                            method.type === 'cash' ? 'secondary' : 'outline'
                         "
-                        class="min-h-14 text-base"
+                        class="min-h-14 text-base font-semibold"
                         :disabled="!canCheckout"
                         :data-test="`pos-pay-${method.code}`"
                         @click="openPayment(method)"

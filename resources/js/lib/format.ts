@@ -38,7 +38,7 @@ export function formatMoney(value: string | null | undefined): string {
 
 /** Native <select> styling shared by admin forms and filters. */
 export const selectClass =
-    'h-9 rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50';
+    'h-10 cursor-pointer rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50';
 
 /** Display a DECIMAL(14,3) quantity without trailing zeros, e.g. "12.000" → "12". */
 export function formatQuantity(value: string | null | undefined): string {

@@ -24,7 +24,9 @@ function shown(row: CashMovementRow): string {
             <caption class="sr-only">
                 Cash movements
             </caption>
-            <thead class="bg-secondary text-secondary-foreground">
+            <thead
+                class="bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
+            >
                 <tr>
                     <th scope="col" class="px-4 py-3 font-semibold">When</th>
                     <th scope="col" class="px-4 py-3 font-semibold">Type</th>

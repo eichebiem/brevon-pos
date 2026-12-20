@@ -79,8 +79,8 @@ function add(): void {
                             :class="[
                                 'flex min-h-14 cursor-pointer items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm',
                                 variantId === variant.id
-                                    ? 'border-brevon-navy bg-brevon-navy text-brevon-cream'
-                                    : 'border-border hover:border-brevon-gold',
+                                    ? 'border-brevon-navy bg-brevon-navy text-brevon-cream shadow-[inset_0_-3px_0_0_var(--color-brevon-gold)]'
+                                    : 'border-border hover:border-brevon-navy/40 hover:bg-muted',
                             ]"
                         >
                             <input

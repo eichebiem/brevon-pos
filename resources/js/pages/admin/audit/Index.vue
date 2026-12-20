@@ -58,10 +58,12 @@ const show = (value: unknown): string =>
     <Head title="Audit log" />
 
     <div class="flex flex-1 flex-col gap-6 p-4 md:p-6">
-        <header class="flex flex-wrap items-end justify-between gap-4">
+        <header
+            class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4"
+        >
             <div>
                 <h1
-                    class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                    class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
                     Audit log
                 </h1>
@@ -76,7 +78,7 @@ const show = (value: unknown): string =>
         </header>
 
         <form
-            class="flex flex-wrap items-end gap-3 rounded-xl border border-border bg-card p-4"
+            class="flex flex-wrap items-end gap-3 rounded-xl border border-border bg-card p-4 shadow-(--shadow-card)"
             role="search"
             @submit.prevent="apply"
         >
@@ -121,14 +123,14 @@ const show = (value: unknown): string =>
         <ol class="grid gap-3" aria-label="Audit entries">
             <li
                 v-if="logs.data.length === 0"
-                class="rounded-xl border border-border bg-card p-10 text-center text-muted-foreground"
+                class="rounded-xl border border-border bg-card p-10 text-center text-muted-foreground shadow-(--shadow-card)"
             >
                 No audit entries match these filters.
             </li>
             <li
                 v-for="log in logs.data"
                 :key="log.id"
-                class="rounded-xl border border-border bg-card p-4 text-sm"
+                class="rounded-xl border border-border bg-card p-4 text-sm shadow-(--shadow-card)"
             >
                 <div
                     class="flex flex-wrap items-baseline justify-between gap-2"

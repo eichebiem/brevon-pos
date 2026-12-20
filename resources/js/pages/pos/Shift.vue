@@ -107,44 +107,66 @@ const varianceTone = (value: string | null) =>
     <Head title="Shift" />
 
     <div class="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 md:p-6">
-        <h1
-            class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
-        >
-            My shift
-        </h1>
+        <header class="border-b border-border pb-4">
+            <p class="eyebrow">Cashier</p>
+            <h1
+                class="mt-1 font-display text-4xl text-brevon-navy dark:text-brevon-cream"
+            >
+                My shift
+            </h1>
+        </header>
 
         <!-- Open shift -->
         <section
             v-if="shift"
-            class="grid gap-5 rounded-xl border border-border bg-card p-5"
+            class="grid gap-5 overflow-hidden rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
             aria-labelledby="current-heading"
         >
-            <div class="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                    <h2 id="current-heading" class="text-lg font-semibold">
-                        Shift {{ shift.number }}
-                    </h2>
-                    <p class="text-sm text-muted-foreground">
-                        {{ shift.location_code }} · {{ shift.location }} ·
-                        terminal {{ shift.terminal }}
-                    </p>
+            <div
+                class="relative -mx-5 -mt-5 grid gap-4 bg-brevon-navy px-5 pt-6 pb-5 text-brevon-cream dark:bg-brevon-navy-dark"
+            >
+                <span
+                    class="absolute inset-x-0 top-0 h-1 bg-brevon-gold"
+                    aria-hidden="true"
+                />
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <h2
+                            id="current-heading"
+                            class="font-display text-2xl text-white"
+                        >
+                            Shift {{ shift.number }}
+                        </h2>
+                        <p class="text-sm text-brevon-cream/75">
+                            {{ shift.location_code }} · {{ shift.location }} ·
+                            terminal {{ shift.terminal }}
+                        </p>
+                    </div>
+                    <StatusBadge tone="success">Open</StatusBadge>
                 </div>
-                <StatusBadge tone="success">Open</StatusBadge>
+                <dl class="grid gap-3 text-sm sm:grid-cols-2">
+                    <div
+                        class="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3"
+                    >
+                        <dt class="text-xs text-brevon-cream/70">Opened</dt>
+                        <dd class="mt-0.5 font-medium text-white">
+                            {{ formatDateTime(shift.opened_at) }}
+                        </dd>
+                    </div>
+                    <div
+                        class="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3"
+                    >
+                        <dt class="text-xs text-brevon-cream/70">
+                            Opening cash
+                        </dt>
+                        <dd
+                            class="mt-0.5 font-display text-2xl text-brevon-gold-light tabular-nums"
+                        >
+                            {{ formatMoney(shift.opening_cash) }}
+                        </dd>
+                    </div>
+                </dl>
             </div>
-            <dl class="grid gap-3 text-sm sm:grid-cols-2">
-                <div>
-                    <dt class="text-muted-foreground">Opened</dt>
-                    <dd class="font-medium">
-                        {{ formatDateTime(shift.opened_at) }}
-                    </dd>
-                </div>
-                <div>
-                    <dt class="text-muted-foreground">Opening cash</dt>
-                    <dd class="font-medium">
-                        {{ formatMoney(shift.opening_cash) }}
-                    </dd>
-                </div>
-            </dl>
             <div v-if="can('pos.access')">
                 <Button variant="outline" as-child>
                     <Link :href="pos()"
@@ -158,7 +180,12 @@ const varianceTone = (value: string | null) =>
                 class="grid grid-cols-[minmax(0,1fr)] gap-4 border-t border-border pt-5"
                 aria-labelledby="cash-heading"
             >
-                <h3 id="cash-heading" class="font-semibold">Cash in and out</h3>
+                <h3
+                    id="cash-heading"
+                    class="font-display text-xl text-brevon-navy dark:text-brevon-cream"
+                >
+                    Cash in and out
+                </h3>
                 <CashMovementForm
                     v-if="canRecordCash"
                     :shift-id="shift.id"
@@ -176,7 +203,12 @@ const varianceTone = (value: string | null) =>
                 aria-labelledby="close-heading"
                 @submit.prevent="closeShift"
             >
-                <h3 id="close-heading" class="font-semibold">Close shift</h3>
+                <h3
+                    id="close-heading"
+                    class="font-display text-xl text-brevon-navy dark:text-brevon-cream"
+                >
+                    Close shift
+                </h3>
                 <p class="text-sm text-muted-foreground">
                     Count the cash in the drawer. The expected amount and the
                     difference are shown after closing. If your count does not
@@ -220,17 +252,25 @@ const varianceTone = (value: string | null) =>
         <!-- No open shift -->
         <form
             v-else-if="can('shifts.open')"
-            class="grid gap-5 rounded-xl border border-border bg-card p-5"
+            class="grid gap-5 rounded-xl border border-t-4 border-border border-t-brevon-gold bg-card p-6 shadow-(--shadow-raised)"
             novalidate
             aria-labelledby="open-heading"
             @submit.prevent="openShift"
         >
-            <h2 id="open-heading" class="text-lg font-semibold">
-                Open a shift
-            </h2>
+            <div>
+                <h2
+                    id="open-heading"
+                    class="font-display text-2xl text-brevon-navy dark:text-brevon-cream"
+                >
+                    Open a shift
+                </h2>
+                <p class="mt-1 text-sm text-muted-foreground">
+                    Choose your terminal and count the cash in the drawer.
+                </p>
+            </div>
             <p
                 v-if="terminals.length === 0"
-                class="rounded-lg border border-border bg-secondary p-3 text-sm"
+                class="rounded-lg border border-l-4 border-border border-l-brevon-gold bg-secondary p-3 text-sm"
                 role="note"
             >
                 No terminal is free at a location you are assigned to that is
@@ -293,14 +333,19 @@ const varianceTone = (value: string | null) =>
         <!-- Recent closed shifts -->
         <section
             v-if="recent.length"
-            class="overflow-x-auto rounded-xl border border-border bg-card"
+            class="overflow-x-auto rounded-xl border border-border bg-card shadow-(--shadow-card)"
             aria-labelledby="recent-heading"
         >
-            <h2 id="recent-heading" class="px-4 pt-4 font-semibold">
+            <h2
+                id="recent-heading"
+                class="px-4 pt-4 font-display text-xl text-brevon-navy dark:text-brevon-cream"
+            >
                 Recent shifts
             </h2>
             <table class="mt-3 w-full text-left text-sm">
-                <thead class="bg-secondary text-secondary-foreground">
+                <thead
+                    class="bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
+                >
                     <tr>
                         <th scope="col" class="px-4 py-3 font-semibold">
                             Shift

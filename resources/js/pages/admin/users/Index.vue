@@ -105,10 +105,12 @@ const selectClass =
     <Head title="Users" />
 
     <div class="flex flex-1 flex-col gap-6 p-4 md:p-6">
-        <header class="flex flex-wrap items-end justify-between gap-4">
+        <header
+            class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4"
+        >
             <div>
                 <h1
-                    class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                    class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
                     Users
                 </h1>
@@ -125,7 +127,7 @@ const selectClass =
         </header>
 
         <form
-            class="flex flex-wrap items-end gap-3 rounded-xl border border-border bg-card p-4"
+            class="flex flex-wrap items-end gap-3 rounded-xl border border-border bg-card p-4 shadow-(--shadow-card)"
             role="search"
             @submit.prevent="applyFilters"
         >
@@ -186,12 +188,16 @@ const selectClass =
             >
         </form>
 
-        <div class="overflow-x-auto rounded-xl border border-border bg-card">
+        <div
+            class="overflow-x-auto rounded-xl border border-border bg-card shadow-(--shadow-card)"
+        >
             <table class="w-full text-left text-sm">
                 <caption class="sr-only">
                     Staff accounts
                 </caption>
-                <thead class="bg-secondary text-secondary-foreground">
+                <thead
+                    class="bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
+                >
                     <tr>
                         <th scope="col" class="px-4 py-3 font-semibold">
                             Name

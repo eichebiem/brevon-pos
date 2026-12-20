@@ -60,7 +60,7 @@ function save(id: number): void {
     <div class="flex flex-1 flex-col gap-6 p-4 md:p-6">
         <header>
             <h1
-                class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
                 Payment methods
             </h1>
@@ -74,7 +74,7 @@ function save(id: number): void {
             <form
                 v-for="{ method, form } in forms"
                 :key="method.id"
-                class="grid gap-4 rounded-xl border border-border bg-card p-5"
+                class="grid gap-4 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
                 @submit.prevent="save(method.id)"
             >
                 <div class="flex flex-wrap items-center justify-between gap-2">

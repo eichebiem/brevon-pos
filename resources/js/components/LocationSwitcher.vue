@@ -20,7 +20,7 @@ function change(event: Event): void {
 <template>
     <div
         v-if="location"
-        class="flex items-center gap-2 rounded-lg bg-sidebar-accent px-2 py-1.5 text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden"
+        class="flex items-center gap-2 rounded-md border border-sidebar-border bg-white/[0.03] px-2.5 py-2 text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden"
     >
         <MapPin
             class="size-4 shrink-0 text-brevon-gold-light"

@@ -247,10 +247,12 @@ function confirmMove(): void {
     <Head :title="title" />
 
     <div class="flex flex-1 flex-col gap-6 p-4 md:p-6">
-        <header class="flex flex-wrap items-end justify-between gap-4">
+        <header
+            class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4"
+        >
             <div>
                 <h1
-                    class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                    class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
                     {{ title }}
                 </h1>
@@ -306,14 +308,17 @@ function confirmMove(): void {
         </div>
 
         <form
-            class="grid gap-6 rounded-xl border border-border bg-card p-5"
+            class="grid gap-6 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
             @submit.prevent="submit"
         >
             <section
                 class="grid gap-4 md:grid-cols-2"
                 aria-labelledby="details"
             >
-                <h2 id="details" class="font-semibold md:col-span-2">
+                <h2
+                    id="details"
+                    class="font-display text-lg text-brevon-navy md:col-span-2 dark:text-brevon-cream"
+                >
                     Details
                 </h2>
                 <div class="grid gap-2 md:col-span-2">
@@ -356,7 +361,12 @@ function confirmMove(): void {
                 aria-labelledby="period"
             >
                 <div class="md:col-span-2">
-                    <h2 id="period" class="font-semibold">Operating period</h2>
+                    <h2
+                        id="period"
+                        class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                    >
+                        Operating period
+                    </h2>
                     <p class="text-xs text-muted-foreground">
                         Optional. When set, sales and shifts are only allowed on
                         these days (inclusive). Leave blank to control the stand
@@ -416,12 +426,15 @@ function confirmMove(): void {
 
         <section
             v-if="site"
-            class="grid gap-4 rounded-xl border border-border bg-card p-5"
+            class="grid gap-4 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
             aria-labelledby="terminals-heading"
         >
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <h2 id="terminals-heading" class="font-semibold">
+                    <h2
+                        id="terminals-heading"
+                        class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                    >
                         POS terminals
                     </h2>
                     <p class="text-xs text-muted-foreground">

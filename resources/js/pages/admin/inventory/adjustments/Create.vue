@@ -60,7 +60,7 @@ const errors = (): Record<string, string | undefined> =>
     >
         <header>
             <h1
-                class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
                 {{ kind === 'count' ? 'Count stock' : 'Adjust stock' }}
             </h1>
@@ -85,7 +85,7 @@ const errors = (): Record<string, string | undefined> =>
         </header>
 
         <div
-            class="grid gap-4 rounded-xl border border-border bg-card p-5 md:grid-cols-[auto_auto_minmax(0,1fr)]"
+            class="grid gap-4 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card) md:grid-cols-[auto_auto_minmax(0,1fr)]"
         >
             <fieldset class="grid gap-2">
                 <legend class="mb-2 text-sm font-medium">Type</legend>
@@ -144,7 +144,7 @@ const errors = (): Record<string, string | undefined> =>
 
         <p
             v-if="!site"
-            class="rounded-lg border border-border bg-secondary p-3 text-sm"
+            class="rounded-lg border border-l-4 border-border border-l-brevon-gold bg-secondary p-3 text-sm"
         >
             You have no location where stock can be counted.
         </p>

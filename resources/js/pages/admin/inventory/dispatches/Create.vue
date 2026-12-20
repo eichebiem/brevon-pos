@@ -57,7 +57,7 @@ const statusLabel: Record<string, string> = {
     >
         <header>
             <h1
-                class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
                 Dispatch doughnuts
             </h1>
@@ -70,7 +70,7 @@ const statusLabel: Record<string, string> = {
 
         <p
             v-if="!worksAtMain || destinations.length === 0"
-            class="rounded-lg border border-border bg-secondary p-3 text-sm"
+            class="rounded-lg border border-l-4 border-border border-l-brevon-gold bg-secondary p-3 text-sm"
             role="note"
         >
             <template v-if="!worksAtMain"
@@ -85,7 +85,7 @@ const statusLabel: Record<string, string> = {
 
         <template v-else>
             <div
-                class="grid gap-4 rounded-xl border border-border bg-card p-5 md:grid-cols-[auto_minmax(0,1fr)]"
+                class="grid gap-4 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card) md:grid-cols-[auto_minmax(0,1fr)]"
             >
                 <div class="grid gap-2">
                     <Label for="to_branch_id">To pop-up</Label>

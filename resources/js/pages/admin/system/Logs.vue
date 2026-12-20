@@ -81,7 +81,7 @@ function size(bytes: number): string {
     <div class="flex flex-1 flex-col gap-6 p-4 md:p-6">
         <header>
             <h1
-                class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
                 System logs
             </h1>
@@ -93,9 +93,14 @@ function size(bytes: number): string {
 
         <section
             aria-labelledby="health-heading"
-            class="rounded-xl border border-border bg-card p-4"
+            class="rounded-xl border border-border bg-card p-4 shadow-(--shadow-card)"
         >
-            <h2 id="health-heading" class="mb-3 font-semibold">Health</h2>
+            <h2
+                id="health-heading"
+                class="mb-3 font-display text-lg text-brevon-navy dark:text-brevon-cream"
+            >
+                Health
+            </h2>
             <dl class="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
                 <div>
                     <dt class="text-muted-foreground">Environment</dt>
@@ -187,7 +192,7 @@ function size(bytes: number): string {
         </section>
 
         <form
-            class="flex flex-wrap items-end gap-3 rounded-xl border border-border bg-card p-4"
+            class="flex flex-wrap items-end gap-3 rounded-xl border border-border bg-card p-4 shadow-(--shadow-card)"
             role="search"
             @submit.prevent="apply"
         >
@@ -211,14 +216,14 @@ function size(bytes: number): string {
             <h2 id="entries-heading" class="sr-only">Log entries</h2>
             <p
                 v-if="entries.length === 0"
-                class="rounded-xl border border-border bg-card px-4 py-10 text-center text-muted-foreground"
+                class="rounded-xl border border-border bg-card px-4 py-10 text-center text-muted-foreground shadow-(--shadow-card)"
             >
                 No log entries match these filters.
             </p>
             <article
                 v-for="(entry, i) in entries"
                 :key="i"
-                class="rounded-xl border border-border bg-card p-4"
+                class="rounded-xl border border-border bg-card p-4 shadow-(--shadow-card)"
             >
                 <div class="flex flex-wrap items-center gap-2 text-sm">
                     <StatusBadge :tone="tone(entry.level)">{{

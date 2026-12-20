@@ -95,7 +95,7 @@ function confirmEnd(): void {
     <div class="flex flex-1 flex-col gap-6 p-4 md:p-6">
         <header>
             <h1
-                class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
                 Prices · {{ product.name }}
             </h1>
@@ -108,10 +108,15 @@ function confirmEnd(): void {
         </header>
 
         <section
-            class="grid gap-3 rounded-xl border border-border bg-card p-5"
+            class="grid gap-3 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
             aria-labelledby="current-heading"
         >
-            <h2 id="current-heading" class="font-semibold">Current prices</h2>
+            <h2
+                id="current-heading"
+                class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+            >
+                Current prices
+            </h2>
             <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 <li
                     v-for="row in current"
@@ -141,11 +146,14 @@ function confirmEnd(): void {
 
         <form
             v-if="canManage"
-            class="grid gap-4 rounded-xl border border-border bg-card p-5 md:grid-cols-[10rem_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end"
+            class="grid gap-4 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card) md:grid-cols-[10rem_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end"
             aria-labelledby="set-heading"
             @submit.prevent="submit"
         >
-            <h2 id="set-heading" class="font-semibold md:col-span-4">
+            <h2
+                id="set-heading"
+                class="font-display text-lg text-brevon-navy md:col-span-4 dark:text-brevon-cream"
+            >
                 Set a new price
             </h2>
             <div class="grid gap-2">
@@ -206,14 +214,16 @@ function confirmEnd(): void {
         </form>
 
         <section
-            class="overflow-x-auto rounded-xl border border-border bg-card"
+            class="overflow-x-auto rounded-xl border border-border bg-card shadow-(--shadow-card)"
             aria-labelledby="history-heading"
         >
             <h2 id="history-heading" class="px-5 pt-5 font-semibold">
                 History
             </h2>
             <table class="mt-3 w-full text-left text-sm">
-                <thead class="bg-secondary text-secondary-foreground">
+                <thead
+                    class="bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
+                >
                     <tr>
                         <th scope="col" class="px-4 py-3 font-semibold">
                             Price

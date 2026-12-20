@@ -73,7 +73,7 @@ function submit(): void {
     >
         <header>
             <h1
-                class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
                 Store settings
             </h1>
@@ -84,7 +84,7 @@ function submit(): void {
         </header>
 
         <section
-            class="grid max-w-2xl gap-5 rounded-xl border border-border bg-card p-5"
+            class="grid max-w-2xl gap-5 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
         >
             <div class="grid gap-2">
                 <Label for="name">Business name</Label>

@@ -22,20 +22,22 @@ onMounted(() => {
 <template>
     <Head :title="`Receipt ${receipt.order.order_number}`" />
 
-    <div class="min-h-svh bg-neutral-200 py-6 print:bg-white print:py-0">
-        <p class="mb-4 text-center text-sm text-neutral-700 print:hidden">
+    <div class="min-h-svh bg-[#f3eee4] py-8 print:bg-white print:py-0">
+        <p
+            class="mx-auto mb-6 flex w-fit items-center gap-3 rounded-lg border border-[#e4ddd0] bg-white px-3 py-2 text-sm text-[#5e6472] shadow-(--shadow-card) print:hidden"
+        >
             <button
                 type="button"
-                class="rounded-md bg-brevon-navy px-4 py-2 font-medium text-brevon-cream"
+                class="cursor-pointer rounded-md bg-brevon-navy px-4 py-2 font-medium text-brevon-cream transition-colors hover:bg-brevon-navy-dark"
                 @click="print"
             >
                 Print
             </button>
-            <span class="ml-3"
-                >80 mm receipt printer · close this tab when done</span
-            >
+            <span>80 mm receipt printer · close this tab when done</span>
         </p>
-        <div class="mx-auto w-fit bg-white shadow print:shadow-none">
+        <div
+            class="mx-auto w-fit border-t-4 border-brevon-gold bg-white shadow-(--shadow-raised) print:border-0 print:shadow-none"
+        >
             <ReceiptView :receipt="receipt" />
         </div>
     </div>

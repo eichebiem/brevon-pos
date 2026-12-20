@@ -7,17 +7,24 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+  UI v2 — "Brevon Corporate"
+  Brand tokens are exactly D-014 (live landing page): navy, gold, cream,
+  DM Serif Display + Poppins. Corporate treatment: flat surfaces, 1px
+  hairlines, restrained shadows, navy structure with gold as a thin accent.
+  Accessibility: gold is a FILL behind navy text (5.7:1) or an accent line,
+  never text on cream (2.2:1). Focus rings are navy (gold on navy surfaces).
+*/
 @theme inline {
     --font-sans:
         Poppins, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
         'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
     --font-display: 'DM Serif Display', ui-serif, Georgia, serif;
 
-    /* Brevon brand palette (D-014, from the live landing page).
-       Accessibility: gold is a FILL behind navy text (5.7:1), never text on
-       cream (2.2:1). Focus rings are navy. */
+    /* Brevon brand palette (D-014). */
     --color-brevon-navy: #1b2d52;
     --color-brevon-navy-dark: #12203d;
+    --color-brevon-navy-light: #2c4170;
     --color-brevon-gold: #c9a24a;
     --color-brevon-gold-light: #e3c77f;
     --color-brevon-cream: #fbf5ec;
@@ -25,44 +32,39 @@
     --color-brevon-ink: #2a2f3a;
     --color-brevon-muted: #5e6472;
 
+    --shadow-card:
+        0 1px 2px rgb(18 32 61 / 0.05), 0 1px 1px rgb(18 32 61 / 0.03);
+    --shadow-raised:
+        0 2px 4px rgb(18 32 61 / 0.06), 0 12px 28px -12px rgb(18 32 61 / 0.2);
+
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);
-
     --color-card: var(--card);
     --color-card-foreground: var(--card-foreground);
-
     --color-popover: var(--popover);
     --color-popover-foreground: var(--popover-foreground);
-
     --color-primary: var(--primary);
     --color-primary-foreground: var(--primary-foreground);
-
     --color-secondary: var(--secondary);
     --color-secondary-foreground: var(--secondary-foreground);
-
     --color-muted: var(--muted);
     --color-muted-foreground: var(--muted-foreground);
-
     --color-accent: var(--accent);
     --color-accent-foreground: var(--accent-foreground);
-
     --color-destructive: var(--destructive);
     --color-destructive-foreground: var(--destructive-foreground);
-
     --color-border: var(--border);
     --color-input: var(--input);
     --color-ring: var(--ring);
-
     --color-chart-1: var(--chart-1);
     --color-chart-2: var(--chart-2);
     --color-chart-3: var(--chart-3);
     --color-chart-4: var(--chart-4);
     --color-chart-5: var(--chart-5);
-
     --color-sidebar: var(--sidebar-background);
     --color-sidebar-foreground: var(--sidebar-foreground);
     --color-sidebar-primary: var(--sidebar-primary);
@@ -77,9 +79,6 @@
   The default border color has changed to `currentColor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
   looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
 */
 @layer base {
     *,
@@ -92,7 +91,7 @@
 }
 
 :root {
-    --background: #fbf5ec;
+    --background: #f7f4ee;
     --foreground: #2a2f3a;
     --card: #ffffff;
     --card-foreground: #2a2f3a;
@@ -102,50 +101,50 @@
     --primary-foreground: #ffffff;
     --secondary: #f3eadb;
     --secondary-foreground: #1b2d52;
-    --muted: #f3eadb;
+    --muted: #f3eee4;
     --muted-foreground: #5e6472;
-    --accent: #f3eadb;
+    --accent: #eef1f6;
     --accent-foreground: #1b2d52;
     --destructive: #b42318;
     --destructive-foreground: #ffffff;
-    --border: #e6d9c3;
-    --input: #d9c9ad;
+    --border: #e4ddd0;
+    --input: #d3cab9;
     --ring: #1b2d52;
     --chart-1: #1b2d52;
     --chart-2: #c9a24a;
     --chart-3: #4f6b9a;
     --chart-4: #e3c77f;
     --chart-5: #8a5a2b;
-    --radius: 0.75rem;
-    --sidebar-background: #1b2d52;
-    --sidebar-foreground: #fbf5ec;
+    --radius: 0.5rem;
+    --sidebar-background: #12203d;
+    --sidebar-foreground: #dfe3ec;
     --sidebar-primary: #c9a24a;
-    --sidebar-primary-foreground: #1b2d52;
-    --sidebar-accent: #12203d;
+    --sidebar-primary-foreground: #12203d;
+    --sidebar-accent: #1b2d52;
     --sidebar-accent-foreground: #ffffff;
-    --sidebar-border: #2c4170;
+    --sidebar-border: #24365e;
     --sidebar-ring: #e3c77f;
-    --sidebar: #1b2d52;
+    --sidebar: #12203d;
 }
 
 .dark {
-    --background: #0e1830;
+    --background: #0b1428;
     --foreground: #fbf5ec;
-    --card: #12203d;
+    --card: #13223f;
     --card-foreground: #fbf5ec;
-    --popover: #12203d;
+    --popover: #13223f;
     --popover-foreground: #fbf5ec;
     --primary: #e3c77f;
     --primary-foreground: #12203d;
     --secondary: #1f3360;
     --secondary-foreground: #fbf5ec;
-    --muted: #1f3360;
+    --muted: #1a2b50;
     --muted-foreground: #c3c8d4;
     --accent: #1f3360;
     --accent-foreground: #fbf5ec;
     --destructive: #f97066;
     --destructive-foreground: #12203d;
-    --border: #2c4170;
+    --border: #263a66;
     --input: #2c4170;
     --ring: #e3c77f;
     --chart-1: #e3c77f;
@@ -153,15 +152,15 @@
     --chart-3: #c9a24a;
     --chart-4: #fbf5ec;
     --chart-5: #d99a5b;
-    --sidebar-background: #0b1428;
-    --sidebar-foreground: #fbf5ec;
+    --sidebar-background: #0a1427;
+    --sidebar-foreground: #dfe3ec;
     --sidebar-primary: #c9a24a;
     --sidebar-primary-foreground: #12203d;
     --sidebar-accent: #1b2d52;
     --sidebar-accent-foreground: #ffffff;
     --sidebar-border: #1f3360;
     --sidebar-ring: #e3c77f;
-    --sidebar: #0b1428;
+    --sidebar: #0a1427;
 }
 
 @layer base {
@@ -170,8 +169,86 @@
     }
     body {
         @apply bg-background text-foreground;
+        -webkit-font-smoothing: antialiased;
     }
     :focus-visible {
         @apply outline-2 outline-offset-2 outline-ring;
+    }
+    tbody tr {
+        transition: background-color 120ms ease;
+    }
+    tbody tr:hover {
+        background-color: color-mix(in oklab, var(--muted) 70%, transparent);
+    }
+    /* Empty tables: a lone full-width row reads as an empty state. */
+    tbody > tr:only-child:hover {
+        background-color: transparent;
+    }
+    tbody > tr:only-child > td[colspan]:only-child {
+        padding-block: 3rem;
+        text-align: center;
+        color: var(--muted-foreground);
+    }
+    tbody > tr:only-child > td[colspan]:only-child::before {
+        content: '';
+        display: block;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin: 0 auto 0.75rem;
+        border-radius: 9999px;
+        background:
+            no-repeat center / 1.25rem
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a24a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='22 12 16 12 14 15 10 15 8 12 2 12'/%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/%3E%3C/svg%3E"),
+            var(--muted);
+    }
+    [data-sidebar='content'] {
+        scrollbar-width: thin;
+        scrollbar-color: rgb(255 255 255 / 0.16) transparent;
+    }
+    ::selection {
+        background: var(--color-brevon-gold-light);
+        color: var(--color-brevon-navy-dark);
+    }
+}
+
+@layer components {
+    /* Small uppercase section label. */
+    .eyebrow {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted-foreground);
+    }
+    /* Standard white panel. */
+    .panel {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) + 4px);
+        box-shadow: var(--shadow-card);
+    }
+}
+
+@keyframes brevon-fade {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@utility animate-fade {
+    animation: brevon-fade 240ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

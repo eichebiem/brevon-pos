@@ -132,10 +132,12 @@ const fieldError = (key: string): string | undefined =>
         novalidate
         @submit.prevent="submit"
     >
-        <header class="flex flex-wrap items-end justify-between gap-4">
+        <header
+            class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4"
+        >
             <div>
                 <h1
-                    class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                    class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
                     {{ title }}
                 </h1>
@@ -147,7 +149,7 @@ const fieldError = (key: string): string | undefined =>
 
         <p
             v-if="user?.is_self"
-            class="rounded-lg border border-border bg-secondary p-3 text-sm"
+            class="rounded-lg border border-l-4 border-border border-l-brevon-gold bg-secondary p-3 text-sm"
             role="note"
         >
             This is your own account. You cannot change your own roles or
@@ -155,10 +157,13 @@ const fieldError = (key: string): string | undefined =>
         </p>
 
         <section
-            class="grid gap-4 rounded-xl border border-border bg-card p-5 md:grid-cols-2"
+            class="grid gap-4 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card) md:grid-cols-2"
             aria-labelledby="account-heading"
         >
-            <h2 id="account-heading" class="font-semibold md:col-span-2">
+            <h2
+                id="account-heading"
+                class="font-display text-lg text-brevon-navy md:col-span-2 dark:text-brevon-cream"
+            >
                 Account
             </h2>
             <div class="grid gap-2">
@@ -240,10 +245,15 @@ const fieldError = (key: string): string | undefined =>
         </section>
 
         <section
-            class="grid gap-3 rounded-xl border border-border bg-card p-5"
+            class="grid gap-3 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
             aria-labelledby="roles-heading"
         >
-            <h2 id="roles-heading" class="font-semibold">Roles</h2>
+            <h2
+                id="roles-heading"
+                class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+            >
+                Roles
+            </h2>
             <p class="text-xs text-muted-foreground">
                 You can only assign roles whose permissions you hold yourself.
             </p>
@@ -267,10 +277,13 @@ const fieldError = (key: string): string | undefined =>
         </section>
 
         <section
-            class="grid gap-3 rounded-xl border border-border bg-card p-5"
+            class="grid gap-3 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
             aria-labelledby="locations-heading"
         >
-            <h2 id="locations-heading" class="font-semibold">
+            <h2
+                id="locations-heading"
+                class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+            >
                 Operating locations
             </h2>
             <p class="text-xs text-muted-foreground">
@@ -330,7 +343,7 @@ const fieldError = (key: string): string | undefined =>
         </section>
 
         <section
-            class="grid gap-4 rounded-xl border border-border bg-card p-5 md:grid-cols-2"
+            class="grid gap-4 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card) md:grid-cols-2"
             aria-labelledby="employee-heading"
         >
             <div class="flex items-center gap-3 md:col-span-2">

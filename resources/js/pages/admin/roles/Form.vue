@@ -65,7 +65,7 @@ function submit(): void {
     >
         <header>
             <h1
-                class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
                 {{ title }}
             </h1>
@@ -102,7 +102,7 @@ function submit(): void {
             <fieldset
                 v-for="(permissions, group) in groups"
                 :key="group"
-                class="rounded-xl border border-border bg-card p-4"
+                class="rounded-xl border border-border bg-card p-4 shadow-(--shadow-card)"
                 :disabled="readOnly"
             >
                 <legend class="px-1 text-sm font-semibold">{{ group }}</legend>

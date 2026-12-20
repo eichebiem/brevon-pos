@@ -71,9 +71,13 @@ const filled = computed(
             </p>
         </div>
 
-        <div class="overflow-x-auto rounded-xl border border-border bg-card">
+        <div
+            class="overflow-x-auto rounded-xl border border-border bg-card shadow-(--shadow-card)"
+        >
             <table class="w-full text-left text-sm">
-                <thead class="bg-secondary text-secondary-foreground">
+                <thead
+                    class="bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
+                >
                     <tr>
                         <th scope="col" class="px-4 py-3 font-semibold">
                             Item

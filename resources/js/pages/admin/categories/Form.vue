@@ -50,13 +50,13 @@ function submit(): void {
         @submit.prevent="submit"
     >
         <h1
-            class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+            class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
         >
             {{ category ? `Edit ${category.name}` : 'New category' }}
         </h1>
 
         <section
-            class="grid max-w-xl gap-5 rounded-xl border border-border bg-card p-5"
+            class="grid max-w-xl gap-5 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
         >
             <div class="grid gap-2">
                 <Label for="name">Name</Label>

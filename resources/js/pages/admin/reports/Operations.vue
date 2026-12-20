@@ -90,10 +90,12 @@ function printPage(): void {
     <Head :title="report.title" />
 
     <div class="flex flex-1 flex-col gap-6 p-4 md:p-6">
-        <header class="flex flex-wrap items-end justify-between gap-3">
+        <header
+            class="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4"
+        >
             <div>
                 <h1
-                    class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                    class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
                     {{ report.title }}
                 </h1>
@@ -121,15 +123,49 @@ function printPage(): void {
             data-test="report-cards"
         >
             <div
-                v-for="card in cards"
+                v-for="(card, i) in cards"
                 :key="card.label"
-                class="rounded-xl border border-border bg-card p-4"
+                :class="[
+                    'relative overflow-hidden rounded-xl p-4',
+                    i === 0
+                        ? 'bg-brevon-navy text-white shadow-(--shadow-raised) dark:bg-brevon-navy-light'
+                        : 'border border-border bg-card shadow-(--shadow-card)',
+                ]"
             >
-                <dt class="text-sm text-muted-foreground">{{ card.label }}</dt>
-                <dd class="mt-1 text-xl font-semibold tabular-nums">
+                <span
+                    v-if="i === 0"
+                    class="absolute inset-x-0 top-0 h-1 bg-brevon-gold"
+                    aria-hidden="true"
+                />
+                <dt
+                    :class="[
+                        'text-sm',
+                        i === 0
+                            ? 'text-brevon-cream/80'
+                            : 'text-muted-foreground',
+                    ]"
+                >
+                    {{ card.label }}
+                </dt>
+                <dd
+                    :class="[
+                        'mt-1 tabular-nums',
+                        i === 0
+                            ? 'font-display text-2xl text-brevon-gold-light'
+                            : 'text-xl font-semibold text-brevon-navy dark:text-brevon-cream',
+                    ]"
+                >
                     {{ format(card.value, card.type) }}
                 </dd>
-                <p v-if="card.note" class="text-xs text-muted-foreground">
+                <p
+                    v-if="card.note"
+                    :class="[
+                        'text-xs',
+                        i === 0
+                            ? 'text-brevon-cream/70'
+                            : 'text-muted-foreground',
+                    ]"
+                >
                     {{ card.note }}
                 </p>
             </div>
@@ -145,13 +181,16 @@ function printPage(): void {
         <section
             v-for="table in tables"
             :key="table.key"
-            class="rounded-xl border border-border bg-card"
+            class="rounded-xl border border-border bg-card shadow-(--shadow-card)"
             :aria-labelledby="`table-${table.key}`"
         >
             <div
                 class="flex flex-wrap items-center justify-between gap-2 border-b border-border p-4"
             >
-                <h2 :id="`table-${table.key}`" class="font-semibold">
+                <h2
+                    :id="`table-${table.key}`"
+                    class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+                >
                     {{ table.title }}
                 </h2>
                 <div v-if="canExport" class="flex gap-2 print:hidden">
@@ -172,7 +211,9 @@ function printPage(): void {
                     class="w-full text-left text-sm"
                     :data-test="`table-${table.key}`"
                 >
-                    <thead class="bg-secondary text-secondary-foreground">
+                    <thead
+                        class="bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
+                    >
                         <tr>
                             <th
                                 v-for="c in table.columns"

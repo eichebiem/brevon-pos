@@ -36,10 +36,11 @@ function printReceipt(): void {
             data-test="pos-sale-complete"
         >
             <DialogHeader class="items-center text-center">
-                <CheckCircle2
-                    class="size-12 text-emerald-600"
+                <span
+                    class="mb-1 grid size-16 animate-fade place-items-center rounded-full bg-emerald-50 ring-8 ring-emerald-50/60 dark:bg-emerald-950/40 dark:ring-emerald-950/20"
                     aria-hidden="true"
-                />
+                    ><CheckCircle2 class="size-9 text-emerald-600"
+                /></span>
                 <DialogTitle class="font-display text-2xl"
                     >Sale complete</DialogTitle
                 >
@@ -55,13 +56,18 @@ function printReceipt(): void {
 
             <p
                 v-if="order.amount_tendered !== null"
-                class="rounded-xl bg-brevon-navy px-4 py-5 text-center text-brevon-cream"
+                class="relative overflow-hidden rounded-xl bg-brevon-navy px-4 py-6 text-center text-brevon-cream dark:bg-brevon-navy-dark"
             >
-                <span class="block text-sm text-brevon-gold-light"
+                <span
+                    class="absolute inset-x-0 top-0 h-1 bg-brevon-gold"
+                    aria-hidden="true"
+                />
+                <span
+                    class="block text-xs font-medium tracking-[0.14em] text-brevon-gold-light uppercase"
                     >Give change</span
                 >
                 <strong
-                    class="font-display text-5xl"
+                    class="mt-1 block font-display text-5xl text-white tabular-nums"
                     data-test="pos-complete-change"
                     >{{ formatMoney(order.change_amount) }}</strong
                 >
@@ -70,7 +76,7 @@ function printReceipt(): void {
                 >
             </p>
 
-            <DialogFooter class="gap-2 sm:justify-center">
+            <DialogFooter class="grid grid-cols-2 gap-2 sm:justify-center">
                 <Button
                     variant="outline"
                     size="lg"

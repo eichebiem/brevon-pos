@@ -204,10 +204,12 @@ const error = (key: string): string | undefined =>
         class="flex flex-1 flex-col gap-6 p-4 md:p-6"
         @submit.prevent="submit"
     >
-        <header class="flex flex-wrap items-end justify-between gap-4">
+        <header
+            class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4"
+        >
             <div>
                 <h1
-                    class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                    class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
                     {{ product ? `Edit ${product.name}` : 'New product' }}
                 </h1>
@@ -226,10 +228,15 @@ const error = (key: string): string | undefined =>
         </header>
 
         <section
-            class="grid gap-5 rounded-xl border border-border bg-card p-5 md:grid-cols-2"
+            class="grid gap-5 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card) md:grid-cols-2"
             aria-labelledby="basics"
         >
-            <h2 id="basics" class="font-semibold md:col-span-2">Basics</h2>
+            <h2
+                id="basics"
+                class="font-display text-lg text-brevon-navy md:col-span-2 dark:text-brevon-cream"
+            >
+                Basics
+            </h2>
             <div class="grid gap-2">
                 <Label for="name">Name</Label>
                 <Input id="name" v-model="form.name" required maxlength="150" />
@@ -330,10 +337,13 @@ const error = (key: string): string | undefined =>
         </section>
 
         <section
-            class="grid gap-5 rounded-xl border border-border bg-card p-5 md:grid-cols-2"
+            class="grid gap-5 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card) md:grid-cols-2"
             aria-labelledby="stock"
         >
-            <h2 id="stock" class="font-semibold md:col-span-2">
+            <h2
+                id="stock"
+                class="font-display text-lg text-brevon-navy md:col-span-2 dark:text-brevon-cream"
+            >
                 Type and stock
             </h2>
             <div class="grid gap-2">
@@ -414,10 +424,13 @@ const error = (key: string): string | undefined =>
         </section>
 
         <section
-            class="grid gap-3 rounded-xl border border-border bg-card p-5"
+            class="grid gap-3 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
             aria-labelledby="variants-heading"
         >
-            <h2 id="variants-heading" class="font-semibold">
+            <h2
+                id="variants-heading"
+                class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+            >
                 Variants (optional)
             </h2>
             <p class="text-xs text-muted-foreground">
@@ -492,10 +505,15 @@ const error = (key: string): string | undefined =>
         </section>
 
         <section
-            class="grid gap-3 rounded-xl border border-border bg-card p-5"
+            class="grid gap-3 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card)"
             aria-labelledby="where-heading"
         >
-            <h2 id="where-heading" class="font-semibold">Where it is sold</h2>
+            <h2
+                id="where-heading"
+                class="font-display text-lg text-brevon-navy dark:text-brevon-cream"
+            >
+                Where it is sold
+            </h2>
             <p class="text-xs text-muted-foreground">
                 Pop-up stands sell doughnuts delivered from the main branch and
                 doughnut boxes; combos with a drink stay at the main branch.

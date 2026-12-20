@@ -54,7 +54,7 @@ const error = (key: string): string | undefined =>
     >
         <header>
             <h1
-                class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
                 Opening stock
             </h1>
@@ -70,7 +70,7 @@ const error = (key: string): string | undefined =>
 
         <p
             v-if="isPopUp"
-            class="rounded-lg border border-border bg-secondary p-3 text-sm"
+            class="rounded-lg border border-l-4 border-border border-l-brevon-gold bg-secondary p-3 text-sm"
             role="note"
         >
             Pop-up stands only stock finished doughnuts. Until deliveries from
@@ -80,20 +80,22 @@ const error = (key: string): string | undefined =>
 
         <div
             v-if="items.length === 0"
-            class="rounded-xl border border-border bg-card p-10 text-center text-sm text-muted-foreground"
+            class="rounded-xl border border-border bg-card p-10 text-center text-sm text-muted-foreground shadow-(--shadow-card)"
         >
             Every item already has stock recorded at this location.
         </div>
 
         <div
             v-else
-            class="overflow-x-auto rounded-xl border border-border bg-card"
+            class="overflow-x-auto rounded-xl border border-border bg-card shadow-(--shadow-card)"
         >
             <table class="w-full text-left text-sm">
                 <caption class="sr-only">
                     Opening stock
                 </caption>
-                <thead class="bg-secondary text-secondary-foreground">
+                <thead
+                    class="bg-brevon-navy text-[0.7rem] font-semibold tracking-wider text-brevon-cream uppercase dark:bg-brevon-navy-light"
+                >
                     <tr>
                         <th scope="col" class="px-4 py-3 font-semibold">
                             Item

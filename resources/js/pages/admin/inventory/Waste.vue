@@ -59,7 +59,7 @@ function submit(): void {
     >
         <header>
             <h1
-                class="font-display text-3xl text-brevon-navy dark:text-brevon-cream"
+                class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
                 Record waste
             </h1>
@@ -71,7 +71,7 @@ function submit(): void {
         </header>
 
         <div
-            class="grid gap-4 rounded-xl border border-border bg-card p-5 md:grid-cols-[auto_minmax(0,1fr)]"
+            class="grid gap-4 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card) md:grid-cols-[auto_minmax(0,1fr)]"
         >
             <div class="grid gap-2">
                 <Label for="location_id">Location</Label>

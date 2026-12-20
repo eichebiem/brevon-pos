@@ -83,10 +83,15 @@ function confirm(): void {
                 <DialogTitle class="font-display text-2xl"
                     >{{ method?.name }} payment</DialogTitle
                 >
-                <DialogDescription>
-                    Total to pay
+                <DialogDescription
+                    class="mt-2 flex items-center justify-between rounded-lg bg-brevon-navy px-4 py-3 text-brevon-cream/80 dark:bg-brevon-navy-dark"
+                >
+                    <span
+                        class="text-xs font-medium tracking-[0.14em] uppercase"
+                        >Total to pay</span
+                    >
                     <strong
-                        class="block font-display text-4xl text-brevon-navy dark:text-brevon-gold-light"
+                        class="font-display text-4xl leading-none text-brevon-gold-light tabular-nums"
                         data-test="pos-pay-total"
                         >{{ formatMoney(total) }}</strong
                     >
@@ -112,11 +117,11 @@ function confirm(): void {
                             :message="errors['payment.amount_tendered']"
                         />
                     </div>
-                    <div class="flex flex-wrap gap-2">
+                    <div class="flex flex-wrap gap-2 *:min-w-24 *:flex-1">
                         <Button
                             type="button"
-                            variant="outline"
-                            class="min-h-11"
+                            variant="secondary"
+                            class="min-h-12"
                             @click="tendered = total ?? ''"
                             >Exact</Button
                         >
@@ -125,18 +130,26 @@ function confirm(): void {
                             :key="amount"
                             type="button"
                             variant="outline"
-                            class="min-h-11"
+                            class="min-h-12 tabular-nums"
                             @click="tendered = amount"
                             >{{ formatMoney(amount) }}</Button
                         >
                     </div>
                     <p
-                        class="flex items-baseline justify-between rounded-lg bg-secondary px-4 py-3"
+                        :class="[
+                            'flex items-baseline justify-between rounded-lg border px-4 py-3 transition-colors',
+                            change === null
+                                ? 'border-border bg-muted text-muted-foreground'
+                                : 'border-brevon-gold/50 bg-brevon-cream text-brevon-navy dark:bg-brevon-navy-dark dark:text-brevon-gold-light',
+                        ]"
                         aria-live="polite"
                     >
-                        <span class="text-sm font-medium">Change</span>
+                        <span
+                            class="text-xs font-medium tracking-[0.14em] uppercase"
+                            >Change</span
+                        >
                         <strong
-                            class="font-display text-3xl"
+                            class="font-display text-3xl tabular-nums"
                             data-test="pos-change"
                             >{{
                                 change === null ? '—' : formatMoney(change)
@@ -171,7 +184,7 @@ function confirm(): void {
                         <InputError :message="errors['payment.reference']" />
                     </div>
                     <label
-                        class="flex min-h-11 items-center gap-2 rounded-lg border border-border px-3 text-sm"
+                        class="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-border px-3 text-sm transition-colors has-[:checked]:border-brevon-navy has-[:checked]:bg-brevon-cream dark:has-[:checked]:bg-brevon-navy-dark"
                     >
                         <input
                             v-model="received"
