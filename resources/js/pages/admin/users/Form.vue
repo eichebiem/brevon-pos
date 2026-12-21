@@ -136,6 +136,7 @@ const fieldError = (key: string): string | undefined =>
             class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4"
         >
             <div>
+                <p class="eyebrow">Administration</p>
                 <h1
                     class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
@@ -301,7 +302,7 @@ const fieldError = (key: string): string | undefined =>
                 class="flex flex-wrap items-center gap-4 rounded-lg border border-border px-3 py-2"
             >
                 <label
-                    class="flex min-h-9 flex-1 cursor-pointer items-center gap-2"
+                    class="flex min-h-11 flex-1 cursor-pointer items-center gap-2"
                 >
                     <input
                         type="checkbox"

@@ -63,7 +63,8 @@ function submit(): void {
         class="flex flex-1 flex-col gap-6 p-4 md:p-6"
         @submit.prevent="submit"
     >
-        <header>
+        <header class="border-b border-border pb-4">
+            <p class="eyebrow">Administration</p>
             <h1
                 class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
@@ -109,7 +110,7 @@ function submit(): void {
                 <label
                     v-for="permission in permissions"
                     :key="permission"
-                    class="flex min-h-9 items-center gap-2 text-sm"
+                    class="flex min-h-11 items-center gap-2 text-sm"
                     :class="{ 'opacity-50': !canGrant(permission) }"
                 >
                     <input

@@ -101,7 +101,7 @@ const statusTone: Record<
                     type="button"
                     :aria-pressed="scope === option.v"
                     :class="[
-                        'min-h-9 cursor-pointer rounded-md px-3 text-sm font-medium transition-colors',
+                        'min-h-11 cursor-pointer rounded-md px-3 text-sm font-medium transition-colors',
                         scope === option.v
                             ? 'bg-brevon-navy text-brevon-cream'
                             : 'text-muted-foreground hover:bg-muted hover:text-foreground',

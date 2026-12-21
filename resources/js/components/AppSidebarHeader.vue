@@ -59,7 +59,7 @@ const stamp = computed(() =>
         <Link
             v-if="can('pos.access')"
             :href="pos()"
-            class="inline-flex h-10 items-center gap-2 rounded-md bg-brevon-gold px-4 text-sm font-semibold text-brevon-navy-dark shadow-xs transition-colors hover:bg-brevon-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            class="inline-flex h-11 items-center gap-2 rounded-md bg-brevon-gold px-4 text-sm font-semibold text-brevon-navy-dark shadow-xs transition-colors hover:bg-brevon-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
             <ShoppingCart class="size-4" aria-hidden="true" />
             <span class="hidden sm:inline">Open POS</span>

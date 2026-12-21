@@ -30,7 +30,7 @@ const { isCurrentUrl } = useCurrentUrl();
                     as-child
                     :is-active="isCurrentUrl(item.href)"
                     :tooltip="item.title"
-                    class="relative h-9 rounded-md px-2.5 text-[0.83rem] text-sidebar-foreground/80 hover:bg-white/[0.05] hover:text-white data-[active=true]:bg-brevon-navy data-[active=true]:font-medium data-[active=true]:text-white data-[active=true]:shadow-[inset_3px_0_0_0_var(--color-brevon-gold)] [&[data-active=true]>svg]:text-brevon-gold-light"
+                    class="relative h-9 rounded-md px-2.5 text-[0.83rem] text-sidebar-foreground/80 hover:bg-white/[0.05] hover:text-white data-[active=true]:bg-brevon-navy data-[active=true]:font-medium data-[active=true]:text-white data-[active=true]:shadow-[inset_3px_0_0_0_var(--color-brevon-gold)] pointer-coarse:h-11 [&[data-active=true]>svg]:text-brevon-gold-light"
                 >
                     <Link :href="item.href">
                         <component :is="item.icon" />

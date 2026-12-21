@@ -76,7 +76,8 @@ function submit(): void {
         novalidate
         @submit.prevent="submit"
     >
-        <header>
+        <header class="border-b border-border pb-4">
+            <p class="eyebrow">Administration</p>
             <h1
                 class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
@@ -89,7 +90,7 @@ function submit(): void {
 
         <section
             v-if="seniorPwd"
-            class="max-w-3xl rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+            class="max-w-3xl rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
             role="note"
         >
             <p class="font-semibold">Senior Citizen / PWD</p>
@@ -129,7 +130,7 @@ function submit(): void {
                 <select
                     id="discount_type"
                     v-model="form.discount_type"
-                    :class="[selectClass, 'h-10']"
+                    :class="selectClass"
                 >
                     <option v-for="t in types" :key="t.value" :value="t.value">
                         {{ t.label }}
@@ -158,7 +159,7 @@ function submit(): void {
                     <select
                         id="scope"
                         v-model="form.scope"
-                        :class="[selectClass, 'h-10']"
+                        :class="selectClass"
                     >
                         <option
                             v-for="s in scopes"
@@ -175,7 +176,7 @@ function submit(): void {
                     <select
                         id="product_id"
                         v-model="form.product_id"
-                        :class="[selectClass, 'h-10']"
+                        :class="selectClass"
                     >
                         <option value="" disabled>Choose a product</option>
                         <option
@@ -193,7 +194,7 @@ function submit(): void {
                     <select
                         id="category_id"
                         v-model="form.category_id"
-                        :class="[selectClass, 'h-10']"
+                        :class="selectClass"
                     >
                         <option value="" disabled>Choose a category</option>
                         <option

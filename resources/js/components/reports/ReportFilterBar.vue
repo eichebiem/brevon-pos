@@ -214,7 +214,7 @@ function apply(): void {
                     </option>
                 </select>
             </div>
-            <Button type="submit" class="min-h-10">Apply</Button>
+            <Button type="submit" class="min-h-11">Apply</Button>
         </div>
     </form>
 </template>

@@ -55,7 +55,8 @@ const statusLabel: Record<string, string> = {
         novalidate
         @submit.prevent="submit"
     >
-        <header>
+        <header class="border-b border-border pb-4">
+            <p class="eyebrow">Inventory</p>
             <h1
                 class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
@@ -92,7 +93,7 @@ const statusLabel: Record<string, string> = {
                     <select
                         id="to_branch_id"
                         v-model="form.to_branch_id"
-                        :class="[selectClass, 'h-10']"
+                        :class="selectClass"
                     >
                         <option value="" disabled>Choose a pop-up…</option>
                         <option
@@ -113,7 +114,7 @@ const statusLabel: Record<string, string> = {
                         id="notes"
                         v-model="form.notes"
                         maxlength="500"
-                        class="h-10 rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring"
+                        class="h-11 rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring"
                         placeholder="e.g. Morning delivery, driver Jun"
                     />
                 </div>

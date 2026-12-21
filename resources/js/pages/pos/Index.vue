@@ -935,7 +935,7 @@ watch(
                             <Button
                                 variant="ghost"
                                 size="icon"
-                                class="ml-auto size-10 text-muted-foreground hover:text-red-700"
+                                class="ml-auto size-10 text-muted-foreground hover:text-red-700 dark:hover:text-red-400"
                                 :aria-label="`Remove ${lineLabel(line).name}`"
                                 @click="removeLine(index)"
                                 ><Trash2
@@ -943,7 +943,7 @@ watch(
                         </div>
                         <p
                             v-if="lineErrors[index]"
-                            class="mt-1 text-xs font-medium text-red-700"
+                            class="mt-1 text-xs font-medium text-red-700 dark:text-red-400"
                             role="alert"
                         >
                             {{ lineErrors[index] }}
@@ -955,7 +955,7 @@ watch(
             <div
                 class="grid gap-3 border-t border-border bg-muted/50 p-4 md:p-5"
             >
-                <div class="grid grid-cols-2 gap-2">
+                <div class="grid grid-cols-2 items-start gap-2">
                     <div class="grid gap-1">
                         <Label for="order-type" class="text-xs"
                             >Order type</Label
@@ -982,15 +982,22 @@ watch(
                             id="order-notes"
                             v-model="orderNotes"
                             maxlength="500"
-                            placeholder="No names or phone numbers"
+                            placeholder="Optional"
+                            aria-describedby="order-notes-hint"
                             class="h-11"
                         />
+                        <p
+                            id="order-notes-hint"
+                            class="text-xs text-muted-foreground"
+                        >
+                            No names or phone numbers.
+                        </p>
                     </div>
                 </div>
 
                 <p
                     v-if="banner"
-                    class="rounded-md bg-red-100 px-3 py-2 text-sm text-red-900"
+                    class="rounded-md bg-red-100 px-3 py-2 text-sm text-red-900 dark:bg-red-950/40 dark:text-red-300"
                     role="alert"
                     data-test="pos-banner"
                 >
@@ -1025,7 +1032,7 @@ watch(
                 </div>
                 <p
                     v-if="discount && discountErrors.discount"
-                    class="rounded-md bg-red-100 px-3 py-2 text-sm text-red-900"
+                    class="rounded-md bg-red-100 px-3 py-2 text-sm text-red-900 dark:bg-red-950/40 dark:text-red-300"
                     role="alert"
                 >
                     {{ discountErrors.discount }}
@@ -1052,7 +1059,7 @@ watch(
                             {{ quote.discount.name }}
                         </dt>
                         <dd
-                            class="text-right text-red-700 tabular-nums"
+                            class="text-right text-red-700 tabular-nums dark:text-red-400"
                             data-test="pos-discount-amount"
                         >
                             −{{ formatMoney(quote.discount.amount) }}

@@ -5,9 +5,11 @@ namespace App\Providers;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Domain\Access\AuthenticateStaff;
 use App\Http\Responses\LoginResponse;
+use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -47,6 +49,10 @@ class FortifyServiceProvider extends ServiceProvider
     {
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::authenticateUsing(app(AuthenticateStaff::class));
+        // Sign-in uses a `login` field (email or username, D-018), which is not a
+        // users column, so Fortify's default check (look the user up again by
+        // that field) fails. Check the signed-in user's own password instead.
+        Fortify::confirmPasswordsUsing(fn (User $user, ?string $password): bool => Hash::check((string) $password, $user->password));
     }
 
     /**

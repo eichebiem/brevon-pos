@@ -59,6 +59,7 @@ const tone = {
             class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4"
         >
             <div>
+                <p class="eyebrow">Inventory</p>
                 <h1
                     class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
@@ -85,7 +86,7 @@ const tone = {
 
         <p
             v-if="pendingCount"
-            class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950"
+            class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
             role="status"
         >
             {{ pendingCount }}

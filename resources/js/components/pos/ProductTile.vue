@@ -86,7 +86,7 @@ const initials = computed(() =>
                 >
                 <span
                     v-if="soldOut"
-                    class="shrink-0 rounded bg-red-100 px-1.5 py-0.5 text-[0.68rem] font-semibold whitespace-nowrap text-red-900"
+                    class="shrink-0 rounded bg-red-100 px-1.5 py-0.5 text-[0.68rem] font-semibold whitespace-nowrap text-red-900 dark:bg-red-950/40 dark:text-red-300"
                     >Sold out</span
                 >
                 <span
@@ -94,7 +94,7 @@ const initials = computed(() =>
                     :class="[
                         'shrink-0 rounded px-1.5 py-0.5 text-[0.68rem] font-semibold whitespace-nowrap',
                         lowStock
-                            ? 'bg-amber-100 text-amber-900'
+                            ? 'bg-amber-100 text-amber-900 dark:bg-amber-950/40 dark:text-amber-300'
                             : 'bg-secondary text-secondary-foreground',
                     ]"
                     >{{ formatQuantity(onHand) }} left</span

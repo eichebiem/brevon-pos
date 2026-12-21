@@ -98,6 +98,7 @@ const textareaClass =
             class="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4"
         >
             <div>
+                <p class="eyebrow">Operations</p>
                 <h1
                     class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
@@ -464,7 +465,7 @@ const textareaClass =
                         <select
                             id="corrects"
                             v-model="correctionForm.corrects"
-                            :class="[selectClass, 'h-10']"
+                            :class="selectClass"
                         >
                             <option value="expected">Expected cash</option>
                             <option value="counted">Counted cash</option>

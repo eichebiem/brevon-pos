@@ -132,6 +132,7 @@ function confirmArchive(): void {
             class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4"
         >
             <div>
+                <p class="eyebrow">Catalog</p>
                 <h1
                     class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
@@ -270,14 +271,14 @@ function confirmArchive(): void {
                                     v-if="row.image_url"
                                     :src="row.image_url"
                                     alt=""
-                                    class="size-10 rounded-lg object-cover"
+                                    class="size-10 shrink-0 rounded-lg object-cover"
                                 />
                                 <span
                                     v-else
-                                    class="size-10 rounded-lg bg-secondary"
+                                    class="size-10 shrink-0 rounded-lg bg-secondary"
                                     aria-hidden="true"
                                 />
-                                <div>
+                                <div class="min-w-0">
                                     <p class="font-medium">{{ row.name }}</p>
                                     <p class="text-xs text-muted-foreground">
                                         {{ row.sku

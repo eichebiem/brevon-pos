@@ -62,6 +62,7 @@ const show = (value: unknown): string =>
             class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4"
         >
             <div>
+                <p class="eyebrow">Administration</p>
                 <h1
                     class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
@@ -97,7 +98,7 @@ const show = (value: unknown): string =>
                 <select
                     id="entity"
                     v-model="form.entity"
-                    class="h-9 rounded-md border border-input bg-card px-3 text-sm"
+                    class="h-11 rounded-md border border-input bg-card px-3 text-sm"
                 >
                     <option value="">All</option>
                     <option

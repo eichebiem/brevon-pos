@@ -172,7 +172,7 @@ function submit(): void {
 
                 <p
                     v-if="blockedNoDrawer"
-                    class="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"
+                    class="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
                     role="alert"
                     data-test="refund-no-drawer"
                 >
@@ -297,7 +297,7 @@ function submit(): void {
                     <p
                         v-for="(message, i) in lineErrors"
                         :key="i"
-                        class="text-sm text-red-600"
+                        class="text-sm text-red-600 dark:text-red-400"
                     >
                         {{ message }}
                     </p>

@@ -16,7 +16,6 @@ import {
 import { useNavGroups } from '@/composables/useNavGroups';
 import { landing } from '@/routes';
 
-// UI v2 uses AppTopNav; this sidebar is kept for the old layout only.
 const { operations, inventory, reports, catalog, administration } =
     useNavGroups();
 </script>

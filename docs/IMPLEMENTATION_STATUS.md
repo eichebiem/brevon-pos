@@ -808,3 +808,14 @@ not written to. Not committed.
 - Still open with the client: GCash reference format, SC/PWD privacy notice, sales report definitions, negative stock
   and other stock changes.
 - Tests: `tests/Feature/Sales/DoughnutPicksTest.php`.
+
+### Local demo data and sample product photos (2026-12-21, D-198)
+
+- `database/seeders/DemoSalesSeeder.php`: 14 days of completed sales by Clarrise at the main branch, through the
+  real checkout, with shifts, morning bakes, waste, sign-ins and audit entries dated on each day. No refunds or voids.
+  Local only; refuses a database that already has orders.
+- `database/seeders/DemoImagesSeeder.php` and `database/seeders/demo-images/` (36 Pexels photos, credits in
+  `CREDITS.md`): a sample photo for every product without one. Local only; never replaces an uploaded photo.
+- To fill a local database: `php artisan migrate:fresh --seed`, then
+  `php artisan db:seed --class=DemoSalesSeeder` (about 30 seconds).
+- Tests: `tests/Feature/System/DemoSeedersTest.php`.

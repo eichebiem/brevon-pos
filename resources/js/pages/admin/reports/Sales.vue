@@ -107,6 +107,7 @@ const cell = (row: SalesFigures, key: keyof SalesFigures): string =>
             class="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4"
         >
             <div>
+                <p class="eyebrow">Reports</p>
                 <h1
                     class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >

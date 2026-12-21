@@ -52,7 +52,8 @@ const error = (key: string): string | undefined =>
         novalidate
         @submit.prevent="submit"
     >
-        <header>
+        <header class="border-b border-border pb-4">
+            <p class="eyebrow">Inventory</p>
             <h1
                 class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >

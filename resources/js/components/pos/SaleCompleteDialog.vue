@@ -39,7 +39,8 @@ function printReceipt(): void {
                 <span
                     class="mb-1 grid size-16 animate-fade place-items-center rounded-full bg-emerald-50 ring-8 ring-emerald-50/60 dark:bg-emerald-950/40 dark:ring-emerald-950/20"
                     aria-hidden="true"
-                    ><CheckCircle2 class="size-9 text-emerald-600"
+                    ><CheckCircle2
+                        class="size-9 text-emerald-600 dark:text-emerald-400"
                 /></span>
                 <DialogTitle class="font-display text-2xl"
                     >Sale complete</DialogTitle

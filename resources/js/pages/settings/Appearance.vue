@@ -19,9 +19,9 @@ defineOptions({
 <template>
     <Head title="Appearance settings" />
 
-    <h1 class="sr-only">Appearance settings</h1>
-
-    <div class="space-y-6">
+    <div
+        class="space-y-6 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card) md:p-6"
+    >
         <Heading
             variant="small"
             title="Appearance settings"

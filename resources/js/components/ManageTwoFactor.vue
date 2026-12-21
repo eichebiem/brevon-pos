@@ -28,7 +28,10 @@ onUnmounted(() => clearTwoFactorAuthData());
 </script>
 
 <template>
-    <div v-if="canManageTwoFactor" class="space-y-6">
+    <div
+        v-if="canManageTwoFactor"
+        class="space-y-6 rounded-xl border border-border bg-card p-5 shadow-(--shadow-card) md:p-6"
+    >
         <Heading
             variant="small"
             title="Two-factor authentication"

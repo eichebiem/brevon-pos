@@ -251,6 +251,7 @@ function confirmMove(): void {
             class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4"
         >
             <div>
+                <p class="eyebrow">Administration</p>
                 <h1
                     class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
@@ -526,7 +527,7 @@ function confirmMove(): void {
                     >
                     <p
                         v-if="terminalErrors[terminal.id]"
-                        class="w-full text-sm text-red-700"
+                        class="w-full text-sm text-red-700 dark:text-red-400"
                         role="alert"
                     >
                         {{ terminalErrors[terminal.id] }}

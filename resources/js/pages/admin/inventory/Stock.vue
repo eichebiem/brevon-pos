@@ -71,6 +71,7 @@ function showLow(): void {
             class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4"
         >
             <div>
+                <p class="eyebrow">Inventory</p>
                 <h1
                     class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
@@ -142,7 +143,7 @@ function showLow(): void {
 
         <p
             v-if="lowCount > 0 && !lowOnly"
-            class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950"
+            class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
             role="status"
             data-test="low-stock-alert"
         >
@@ -171,7 +172,7 @@ function showLow(): void {
                     <Input id="search" v-model="query" class="pl-8" />
                 </div>
             </div>
-            <label class="flex h-9 items-center gap-2 text-sm">
+            <label class="flex h-11 items-center gap-2 text-sm">
                 <input
                     v-model="lowOnly"
                     type="checkbox"

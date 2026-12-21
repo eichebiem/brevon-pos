@@ -62,6 +62,7 @@ const reasons: Record<string, string> = {
             class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4"
         >
             <div>
+                <p class="eyebrow">Administration</p>
                 <h1
                     class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
@@ -93,7 +94,7 @@ const reasons: Record<string, string> = {
                 <select
                     id="result"
                     v-model="form.result"
-                    class="h-9 rounded-md border border-input bg-card px-3 text-sm"
+                    class="h-11 rounded-md border border-input bg-card px-3 text-sm"
                 >
                     <option value="">All</option>
                     <option value="success">Succeeded</option>
@@ -161,8 +162,8 @@ const reasons: Record<string, string> = {
                                 :class="[
                                     'rounded-full px-2.5 py-0.5 text-xs font-semibold',
                                     event.succeeded
-                                        ? 'bg-emerald-100 text-emerald-900'
-                                        : 'bg-red-100 text-red-900',
+                                        ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300'
+                                        : 'bg-red-100 text-red-900 dark:bg-red-950/40 dark:text-red-300',
                                 ]"
                                 >{{
                                     event.succeeded

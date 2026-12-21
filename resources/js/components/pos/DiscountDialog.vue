@@ -269,7 +269,7 @@ function apply(): void {
                         v-if="current"
                         type="button"
                         variant="outline"
-                        class="min-h-11 text-red-700"
+                        class="min-h-11 text-red-700 dark:text-red-400"
                         @click="
                             emit('remove');
                             open = false;

@@ -35,7 +35,7 @@ function label(raw: string): string {
                     preserve-state
                     :aria-current="link.active ? 'page' : undefined"
                     :class="[
-                        'inline-flex min-h-9 min-w-9 items-center justify-center rounded-md border px-3',
+                        'inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border px-3',
                         link.active
                             ? 'border-primary bg-primary text-primary-foreground'
                             : 'border-border bg-card hover:bg-accent',
@@ -44,7 +44,7 @@ function label(raw: string): string {
                 >
                 <span
                     v-else
-                    class="inline-flex min-h-9 min-w-9 items-center justify-center rounded-md px-3 text-muted-foreground"
+                    class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-3 text-muted-foreground"
                     aria-hidden="true"
                     >{{ label(link.label) }}</span
                 >

@@ -74,6 +74,7 @@ const signed = (value: string) =>
             class="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4"
         >
             <div>
+                <p class="eyebrow">Inventory</p>
                 <h1
                     class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >

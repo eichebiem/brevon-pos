@@ -208,6 +208,7 @@ const error = (key: string): string | undefined =>
             class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4"
         >
             <div>
+                <p class="eyebrow">Catalog</p>
                 <h1
                     class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
@@ -215,7 +216,7 @@ const error = (key: string): string | undefined =>
                 </h1>
                 <p
                     v-if="product && !product.is_active"
-                    class="text-sm text-amber-800"
+                    class="text-sm text-amber-800 dark:text-amber-300"
                 >
                     This product is archived and not sold anywhere.
                 </p>
@@ -408,7 +409,7 @@ const error = (key: string): string | undefined =>
             </div>
             <p
                 v-if="finishedStock"
-                class="rounded-lg bg-secondary p-3 text-sm text-secondary-foreground md:col-span-2"
+                class="rounded-lg border border-l-4 border-border border-l-brevon-gold bg-secondary p-3 text-sm text-secondary-foreground md:col-span-2"
             >
                 <template v-if="product?.stock_item">
                     Stock item: <strong>{{ product.stock_item.sku }}</strong> ·
@@ -466,7 +467,7 @@ const error = (key: string): string | undefined =>
                     />
                     <InputError :message="error(`variants.${i}.sku`)" />
                 </div>
-                <label class="flex min-h-9 items-center gap-2 text-sm">
+                <label class="flex min-h-11 items-center gap-2 text-sm">
                     <input
                         type="radio"
                         name="default-variant"
@@ -476,7 +477,7 @@ const error = (key: string): string | undefined =>
                     />
                     Default
                 </label>
-                <label class="flex min-h-9 items-center gap-2 text-sm">
+                <label class="flex min-h-11 items-center gap-2 text-sm">
                     <input
                         v-model="variant.is_active"
                         type="checkbox"

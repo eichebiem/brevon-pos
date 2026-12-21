@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import StatusBadge from '@/components/StatusBadge.vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { Pencil, Plus, Search, UserRoundCheck, UserRoundX } from '@lucide/vue';
 import { reactive, ref } from 'vue';
@@ -98,7 +99,7 @@ function confirmToggle(): void {
 }
 
 const selectClass =
-    'h-9 rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring';
+    'h-11 cursor-pointer rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring';
 </script>
 
 <template>
@@ -109,6 +110,7 @@ const selectClass =
             class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4"
         >
             <div>
+                <p class="eyebrow">Administration</p>
                 <h1
                     class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
                 >
@@ -248,16 +250,11 @@ const selectClass =
                             {{ formatDateTime(row.last_login_at) }}
                         </td>
                         <td class="px-4 py-3">
-                            <span
-                                :class="[
-                                    'rounded-full px-2.5 py-0.5 text-xs font-semibold',
-                                    row.is_active
-                                        ? 'bg-emerald-100 text-emerald-900'
-                                        : 'bg-stone-200 text-stone-800',
-                                ]"
+                            <StatusBadge
+                                :tone="row.is_active ? 'success' : 'neutral'"
                                 >{{
                                     row.is_active ? 'Active' : 'Inactive'
-                                }}</span
+                                }}</StatusBadge
                             >
                         </td>
                         <td class="px-4 py-3">

@@ -93,7 +93,8 @@ function confirmEnd(): void {
     <Head :title="`Prices · ${product.name}`" />
 
     <div class="flex flex-1 flex-col gap-6 p-4 md:p-6">
-        <header>
+        <header class="border-b border-border pb-4">
+            <p class="eyebrow">Catalog</p>
             <h1
                 class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >

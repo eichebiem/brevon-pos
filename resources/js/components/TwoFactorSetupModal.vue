@@ -226,7 +226,7 @@ watch(
                                     >
                                         <Check
                                             v-if="copied"
-                                            class="w-4 text-green-500"
+                                            class="w-4 text-emerald-600 dark:text-emerald-400"
                                         />
                                         <Copy v-else class="w-4" />
                                     </button>

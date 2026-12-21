@@ -195,7 +195,7 @@ const reportQuery = computed(() => ({
                         :class="[
                             'size-5',
                             low_stock > 0
-                                ? 'text-red-700'
+                                ? 'text-red-700 dark:text-red-400'
                                 : 'text-brevon-navy/60 dark:text-brevon-gold-light',
                         ]"
                         aria-hidden="true"
@@ -205,7 +205,7 @@ const reportQuery = computed(() => ({
                     class="mt-3 text-2xl font-semibold tabular-nums"
                     :class="
                         low_stock > 0
-                            ? 'text-red-700'
+                            ? 'text-red-700 dark:text-red-400'
                             : 'text-brevon-navy dark:text-brevon-cream'
                     "
                 >

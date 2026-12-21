@@ -58,7 +58,8 @@ const errors = (): Record<string, string | undefined> =>
         novalidate
         @submit.prevent="submit"
     >
-        <header>
+        <header class="border-b border-border pb-4">
+            <p class="eyebrow">Inventory</p>
             <h1
                 class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
             >
@@ -112,7 +113,7 @@ const errors = (): Record<string, string | undefined> =>
                 <select
                     id="location_id"
                     :value="form.location_id"
-                    :class="[selectClass, 'h-10']"
+                    :class="selectClass"
                     @change="
                         reload(
                             kind,
@@ -131,7 +132,7 @@ const errors = (): Record<string, string | undefined> =>
                     id="reason"
                     v-model="form.reason"
                     maxlength="500"
-                    class="h-10 rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring"
+                    class="h-11 rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring"
                     :placeholder="
                         kind === 'count'
                             ? 'e.g. End-of-week count'

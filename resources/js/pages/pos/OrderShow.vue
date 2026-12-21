@@ -97,17 +97,20 @@ const canRefund = (): boolean =>
         <header
             class="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4"
         >
-            <div class="flex flex-wrap items-center gap-3">
-                <h1
-                    class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
-                >
-                    Order {{ receipt.order.order_number }}
-                </h1>
-                <StatusBadge
-                    :tone="tone[workflow.status] ?? 'info'"
-                    data-test="order-status"
-                    >{{ workflow.status_label }}</StatusBadge
-                >
+            <div>
+                <p class="eyebrow">Point of sale</p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <h1
+                        class="font-display text-3xl text-brevon-navy md:text-4xl dark:text-brevon-cream"
+                    >
+                        Order {{ receipt.order.order_number }}
+                    </h1>
+                    <StatusBadge
+                        :tone="tone[workflow.status] ?? 'info'"
+                        data-test="order-status"
+                        >{{ workflow.status_label }}</StatusBadge
+                    >
+                </div>
             </div>
             <div class="flex gap-2">
                 <Button variant="outline" as-child class="min-h-11">
@@ -141,7 +144,7 @@ const canRefund = (): boolean =>
                     <Button
                         v-if="canRefund()"
                         variant="outline"
-                        class="min-h-11 text-red-700"
+                        class="min-h-11 text-red-700 dark:text-red-400"
                         data-test="order-refund"
                         @click="refundOpen = true"
                         >Refund</Button
@@ -290,7 +293,7 @@ const canRefund = (): boolean =>
 
                 <section
                     v-if="workflow.cancellation"
-                    class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900"
+                    class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900 dark:border-red-800/60 dark:bg-red-950/40 dark:text-red-300"
                 >
                     <p class="font-semibold">
                         Cancelled
